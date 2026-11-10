@@ -247,6 +247,18 @@
   @media (max-width: 640px){ .card-grid{ grid-template-columns:1fr; } }
   @media (prefers-reduced-motion: reduce){ *{ animation-duration:0.001ms !important; transition-duration:0.001ms !important; } }
   :focus-visible{ outline:3px solid var(--sky); outline-offset:2px; }
+  .eng-card{ background:var(--paper-2); border:2px solid var(--line); border-radius:16px; padding:12px 16px; min-width:120px; text-align:center; cursor:pointer; box-shadow:0 3px 0 var(--line); font-family:inherit; color:var(--ink); }
+  .eng-card:active{ transform:scale(0.96); }
+  .eng-card .ee{ font-size:40px; display:block; }
+  .eng-card .en{ font-family:'Baloo 2',sans-serif; font-size:20px; font-weight:800; display:block; }
+  .eng-card .tr{ font-size:12.5px; font-weight:700; color:var(--ink-soft); display:block; }
+  .eng-hide-tr .eng-card .tr{ visibility:hidden; }
+  .bal-balloons{ font-size:clamp(28px,6vw,48px); letter-spacing:4px; min-height:1.3em; }
+  .bal-word{ display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin:14px 0; }
+  .bal-box{ width:clamp(30px,6vw,52px); border-bottom:4px solid var(--ink); font-family:'Baloo 2',sans-serif; font-size:clamp(26px,5vw,44px); text-align:center; min-height:1.3em; }
+  .bal-key{ font-size:16px; padding:8px 12px; min-width:40px; }
+  .bal-key.ok{ background:var(--grass); color:#fff; box-shadow:none; pointer-events:none; }
+  .bal-key.no{ background:var(--coral); color:#fff; box-shadow:none; pointer-events:none; opacity:.6; }
   .absent-sum{ cursor:pointer; font-family:'Baloo 2',sans-serif; font-size:17px; font-weight:800; }
   .absent-count{ font-family:'Nunito',sans-serif; font-size:13px; font-weight:700; color:var(--ink-soft); }
   .abs-tile{ font-size:14px; padding:8px 14px; }
@@ -381,6 +393,12 @@
         <h3>Mantık</h3>
         <p>Şekil örüntüsü, sıralama bulmacası ve mantık zincirleri.</p>
         <span class="tag" style="background:var(--grape-dark)">3 oyun</span>
+      </button>
+      <button class="game-card" data-target="evIngilizce">
+        <span class="emoji">🇬🇧</span>
+        <h3>İngilizce</h3>
+        <p>Kelime kartları, dinleyip seçme, resim-kelime eşleştirme, harf sıralama ve sayılar.</p>
+        <span class="tag" style="background:var(--coral-dark)">5 oyun</span>
       </button>
     </div>
   </section>
@@ -1693,6 +1711,99 @@
   </section>
 
   <!-- ================= BİREYSEL OYUNLAR ================= -->
+  <section class="screen" id="screen-evIngilizce">
+    <h2 class="game-title">🇬🇧 İngilizce</h2>
+    <p class="game-desc">İstediğin oyunu seç. Kelimelerin yanındaki 🔊 ile söylenişini dinleyebilirsin.</p>
+    <div class="card-grid">
+      <button class="game-card" data-target="evIngKart"><span class="emoji">🃏</span><h3>Kelime Kartları</h3><p>Konuya göre resimli kartlar. Karta dokun, kelimeyi dinle.</p><span class="tag" style="background:var(--sun-dark)">Öğren</span></button>
+      <button class="game-card" data-target="evIngDinle"><span class="emoji">🎧</span><h3>Dinle ve Seç</h3><p>Kelimeyi dinle, doğru resmi bul.</p><span class="tag" style="background:var(--sky-dark)">Bireysel</span></button>
+      <button class="game-card" data-target="evIngEsles"><span class="emoji">🖼️</span><h3>Resim ve Kelime</h3><p>Resme bak, İngilizcesini seç.</p><span class="tag" style="background:var(--grass-dark)">Bireysel</span></button>
+      <button class="game-card" data-target="evIngHarf"><span class="emoji">🔤</span><h3>Harfleri Sırala</h3><p>Karışık harflerden İngilizce kelimeyi bul.</p><span class="tag" style="background:var(--grape-dark)">Bireysel</span></button>
+      <button class="game-card" data-target="evIngSay"><span class="emoji">🔢</span><h3>Say ve Bul</h3><p>Resimleri say, sayının İngilizcesini seç.</p><span class="tag" style="background:var(--coral-dark)">Bireysel</span></button>
+    </div>
+  </section>
+
+  <section class="screen" id="screen-evIngKart">
+    <h2 class="game-title">🃏 Kelime Kartları</h2>
+    <p class="game-desc">Bir konu seç, karta dokununca kelime okunur.</p>
+    <div class="panel" style="text-align:center;">
+      <div class="count-options" id="engKartThemes" style="justify-content:center;"></div>
+      <div class="row" style="justify-content:center;"><button type="button" class="btn ghost" id="engKartToggle">Türkçeleri gizle</button></div>
+      <div class="chip-list" id="engKartGrid" style="justify-content:center; margin-top:16px; gap:12px;"></div>
+    </div>
+  </section>
+  <section class="screen" id="screen-evIngDinle">
+    <h2 class="game-title">🎧 Dinle ve Seç</h2>
+    <p class="game-desc">Kelimeyi dinle, doğru resmi seç.</p>
+    <div class="panel" style="text-align:center;">
+      <div class="timer-count"><div class="stat"><div class="num" id="evIngDinleScore">0</div><div class="lbl">DOĞRU</div></div></div>
+      <div class="row" style="justify-content:center; margin-bottom:10px;"><button class="btn sky" id="evIngDinleSay" type="button">🔊 Dinle</button></div>
+      <div class="problem-box"><div class="problem-text" id="evIngDinleQ" style="font-size:clamp(20px,3.5vw,28px);">-</div></div>
+      <div class="chip-list" id="evIngDinleOpts" style="justify-content:center;"></div>
+      <div class="flash-msg" id="evIngDinleFlash"></div>
+      <div class="row" style="justify-content:center; margin-top:14px;"><button class="btn ghost" id="evIngDinleNew">Yeni Soru</button></div>
+    </div>
+  </section>
+  <section class="screen" id="screen-evIngEsles">
+    <h2 class="game-title">🖼️ Resim ve Kelime</h2>
+    <p class="game-desc">Resme bak, İngilizce kelimeyi seç.</p>
+    <div class="panel" style="text-align:center;">
+      <div class="timer-count"><div class="stat"><div class="num" id="evIngEslesScore">0</div><div class="lbl">DOĞRU</div></div></div>
+      
+      <div class="problem-box"><div class="problem-text" id="evIngEslesQ" style="font-size:clamp(56px,11vw,96px);">-</div></div>
+      <div class="chip-list" id="evIngEslesOpts" style="justify-content:center;"></div>
+      <div class="flash-msg" id="evIngEslesFlash"></div>
+      <div class="row" style="justify-content:center; margin-top:14px;"><button class="btn ghost" id="evIngEslesNew">Yeni Soru</button></div>
+    </div>
+  </section>
+  <section class="screen" id="screen-evIngSay">
+    <h2 class="game-title">🔢 Say ve Bul</h2>
+    <p class="game-desc">Resimleri say, sayının İngilizcesini seç.</p>
+    <div class="panel" style="text-align:center;">
+      <div class="timer-count"><div class="stat"><div class="num" id="evIngSayScore">0</div><div class="lbl">DOĞRU</div></div></div>
+      
+      <div class="problem-box"><div class="problem-text" id="evIngSayQ" style="font-size:clamp(28px,5vw,44px);">-</div></div>
+      <div class="chip-list" id="evIngSayOpts" style="justify-content:center;"></div>
+      <div class="flash-msg" id="evIngSayFlash"></div>
+      <div class="row" style="justify-content:center; margin-top:14px;"><button class="btn ghost" id="evIngSayNew">Yeni Soru</button></div>
+    </div>
+  </section>
+  <section class="screen" id="screen-evIngHarf">
+    <h2 class="game-title">🔤 Harfleri Sırala</h2>
+    <p class="game-desc">Karışık harflerden İngilizce kelimeyi bul. Resim sana yardım eder.</p>
+    <div class="panel" style="text-align:center;">
+      <div class="timer-count"><div class="stat"><div class="num" id="evIngHarfScore">0</div><div class="lbl">DOĞRU</div></div></div>
+      <div class="problem-box"><div style="font-size:clamp(48px,9vw,80px);" id="evIngHarfEmoji">-</div><div class="problem-text" id="evIngHarfText" style="letter-spacing:6px;">-</div></div>
+      <div class="row" style="max-width:340px; margin:0 auto;">
+        <input class="field" id="evIngHarfInput" placeholder="Kelimeyi yaz" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+        <button class="btn coral" id="evIngHarfCheck">Kontrol Et</button>
+      </div>
+      <div class="flash-msg" id="evIngHarfFlash"></div>
+      <div class="row" style="justify-content:center; margin-top:14px;"><button class="btn ghost" id="evIngHarfNew">Yeni Kelime</button></div>
+    </div>
+  </section>
+
+  <section class="screen" id="screen-sBalon">
+    <h2 class="game-title">🎈 Balon Patlat</h2>
+    <p class="game-desc">Sınıf birlikte harf önerir, sen dokunursun. Doğru harf kutuya yerleşir, yanlış harfte bir balon patlar. 6 balon patlamadan kelimeyi bul!</p>
+    <div class="panel" style="text-align:center;">
+      <div class="count-options" id="balSetOpts" style="justify-content:center;">
+        <button type="button" class="count-opt diff-opt active" data-s="tr">Türkçe kelimeler</button>
+        <button type="button" class="count-opt diff-opt" data-s="en">İngilizce kelimeler</button>
+      </div>
+      <div class="bal-balloons" id="balBalloons"></div>
+      <div class="bal-word" id="balWord"></div>
+      <div class="flash-msg" id="balMsg"></div>
+      <div class="chip-list" id="balKeys" style="justify-content:center;"></div>
+      <div class="row" style="justify-content:center; margin-top:14px;">
+        <button type="button" class="btn sky" id="balHint">💡 İpucu</button>
+        <button type="button" class="btn grass" id="balAward" style="display:none;">🎁 Tüm sınıfa +2 puan</button>
+        <button type="button" class="btn coral" id="balNew">🎈 Yeni Kelime</button>
+      </div>
+      <p class="hint">İpucu: İngilizce kelimede resmi ve Türkçesini gösterir. Türkçe kelimede bir harf açar ama bir balon patlar.</p>
+    </div>
+  </section>
+
   <section class="screen" id="screen-kura">
     <h2 class="game-title">🎲 Kura</h2>
     <p class="game-desc">Düğmeye bas, sunum yapacak öğrenci seçilsin. Seçilen öğrenci tekrar çıkmaz. Gelmeyenler kuraya girmez.</p>
@@ -1740,6 +1851,18 @@
           <h3>Herkese Sıra</h3>
           <p>Her öğrenci sırayla kendi seviyesine uygun bir soru alır. Kimse unutulmaz.</p>
           <span class="tag" style="background:var(--grape-dark)">Kişisel soru turu</span>
+        </button>
+        <button type="button" class="game-card" id="sGoBalon">
+          <span class="emoji">🎈</span>
+          <h3>Balon Patlat</h3>
+          <p>Gizli kelimeyi sınıf birlikte bulur. Her yanlış harfte bir balon patlar. Türkçe ve İngilizce kelimeler.</p>
+          <span class="tag" style="background:var(--coral-dark)">Tüm sınıf</span>
+        </button>
+        <button type="button" class="game-card" id="sGoEngKart">
+          <span class="emoji">🇬🇧</span>
+          <h3>İngilizce Kelime Kartları</h3>
+          <p>Resimli kelime kartları. Karta dokununca kelime sesli okunur, tahtada sınıfça tekrar edin.</p>
+          <span class="tag" style="background:var(--sky-dark)">Ders içi</span>
         </button>
       </div>
       <h3 style="font-size:17px; margin:22px 0 6px;">🚫 Bugün gelmeyenler</h3>
@@ -2036,7 +2159,7 @@ function restoreDirty(b){
   const backBtn = document.getElementById('backBtn');
   const headerTitle = document.getElementById('gameHeaderTitle');
   const titles = {
-    kura:'🎲 Kura', sinif:'🏫 Sınıf Etkinlikleri', ev:'🏠 Ev Etkinlikleri',
+    kura:'🎲 Kura', evIngilizce:'🇬🇧 İngilizce', evIngKart:'🃏 Kelime Kartları', evIngDinle:'🎧 Dinle ve Seç', evIngEsles:'🖼️ Resim ve Kelime', evIngHarf:'🔤 Harfleri Sırala', evIngSay:'🔢 Say ve Bul', sBalon:'🎈 Balon Patlat', sinif:'🏫 Sınıf Etkinlikleri', ev:'🏠 Ev Etkinlikleri',
     evMatematik:'🔢 Matematik', evTurkce:'📖 Türkçe', evMantik:'🧠 Mantık',
     evSayi:'⚡ Sayı Şimşeği (Ev)', ev24:"🎯 24'e Ulaş", evOruntu:'🧩 Sayı Örüntüsü Avcısı',
     evYuksekAlcak:'🔼 Yüksek mi Alçak mı', evSaatPara:'🕒 Saat ve Para Problemleri',
@@ -2050,7 +2173,7 @@ function restoreDirty(b){
     sayi:'🔢 Sayı Şimşeği', bireysel:'🏫 Sınıf Yarışmaları', sKart:'🟥 Kart Yarışması', sSira:'🎯 Herkese Sıra', sCark:'🎡 Çark ve Zamanlayıcı'
   };
   const PARENT = {
-    kura:'home', sinif:'home', ev:'home',
+    kura:'home', evIngilizce:'ev', evIngKart:'evIngilizce', evIngDinle:'evIngilizce', evIngEsles:'evIngilizce', evIngHarf:'evIngilizce', evIngSay:'evIngilizce', sBalon:'bireysel', sinif:'home', ev:'home',
     evMatematik:'ev', evTurkce:'ev', evMantik:'ev',
     evSayi:'evMatematik', ev24:'evMatematik', evOruntu:'evMatematik',
     evYuksekAlcak:'evMatematik', evSaatPara:'evMatematik',
@@ -2232,6 +2355,7 @@ function restoreDirty(b){
   const EV_GAME_LABELS = {
     sayiEv:'Sayı Şimşeği (Ev)', oruntu:'Sayı Örüntüsü Avcısı', yuksekAlcak:'Yüksek mi Alçak mı',
     saatPara:'Saat ve Para Problemleri', zincirTC:"24'e Ulaş (Toplama-Çıkarma)", zincirTCC:"24'e Ulaş (Toplama-Çıkarma-Çarpma)",
+    ingDinle:'Dinle ve Seç (İngilizce)', ingEsles:'Resim ve Kelime (İngilizce)', ingHarf:'Harfleri Sırala (İngilizce)', ingSay:'Say ve Bul (İngilizce)',
     anagram:'Anagram', esZit:'Eş - Zıt Anlam', cumle:'Cümle Tamamlama', hece:'Hecelere Ayırma', noktalama:'Noktalama',
     sekilOruntu:'Şekil Örüntüsü', siralama:'Sıralama Bulmacası', mantikZincir:'Mantık Zincirleri', dedektif:'Sayı Dedektifi', metin:'Kısa Metin, 3 Soru', robot:'Robot Labirenti', kural:'Gizli Kural Makinesi', sehir:'Şehir Kurucu', kopru:'Mühendis Köprüsü', batar:'Batar mı Yüzer mi?', golge:'Gölge Avcısı', piramit:'Sayı Piramidi', denge:'Denge Terazisi', kod:'Kod Çözücü', algo:'Algoritma Aşçısı', grafik:'Grafik Kaşifi', hikaye:'Hikâye Mimarı', kacis:'Kaçış Odası', piksel:'Piksel Ressamı'
   };
@@ -2283,6 +2407,10 @@ function restoreDirty(b){
     ['piramit','correct','🔺 Sayı Piramidi','doğru cevap'],
     ['denge','correct','⚖️ Denge Terazisi','doğru cevap'],
     ['kod','solved','🔐 Kod Çözücü','kez kodu çözdü'],
+    ['ingDinle','correct','🎧 Dinle ve Seç (İngilizce)','doğru cevap'],
+    ['ingEsles','correct','🖼️ Resim ve Kelime (İngilizce)','doğru cevap'],
+    ['ingHarf','correct','🔤 Harfleri Sırala (İngilizce)','doğru cevap'],
+    ['ingSay','correct','🔢 Say ve Bul (İngilizce)','doğru cevap'],
     ['algo','correct','🍳 Algoritma Aşçısı','kez doğru sıraladı'],
     ['grafik','correct','📊 Grafik Kaşifi','doğru cevap'],
     ['hikaye','correct','🏗️ Hikâye Mimarı','kez doğru sıraladı'],
@@ -4847,7 +4975,7 @@ function restoreDirty(b){
     pyInput.placeholder = bl.length > 1 ? '❓1 kaç?' : '❓ kaç?';
   }
   /* ---- 📓 Hata Defteri ---- */
-  const EV_SCREEN_KEY = {evSayi:'sayiEv', evOruntu:'oruntu', evYuksekAlcak:'yuksekAlcak', evSaatPara:'saatPara', evAnagram:'anagram', evEsZit:'esZit', evCumle:'cumle', evHece:'hece', evNoktalama:'noktalama', evSekilOruntu:'sekilOruntu', evSiralama:'siralama', evZincir:'mantikZincir', evDedektif:'dedektif', evMetin:'metin', evKural:'kural', evGolge:'golge', evPiramit:'piramit', evDenge:'denge', evAlgo:'algo', evGrafik:'grafik', evHikaye:'hikaye', evKacis:'kacis', evPiksel:'piksel'};
+  const EV_SCREEN_KEY = {evIngDinle:'ingDinle', evIngEsles:'ingEsles', evIngHarf:'ingHarf', evIngSay:'ingSay', evSayi:'sayiEv', evOruntu:'oruntu', evYuksekAlcak:'yuksekAlcak', evSaatPara:'saatPara', evAnagram:'anagram', evEsZit:'esZit', evCumle:'cumle', evHece:'hece', evNoktalama:'noktalama', evSekilOruntu:'sekilOruntu', evSiralama:'siralama', evZincir:'mantikZincir', evDedektif:'dedektif', evMetin:'metin', evKural:'kural', evGolge:'golge', evPiramit:'piramit', evDenge:'denge', evAlgo:'algo', evGrafik:'grafik', evHikaye:'hikaye', evKacis:'kacis', evPiksel:'piksel'};
   function evWrongLog(el){
     if(!/^ev/.test(currentScreenId) || currentEvStudentId == null) return;
     if(!/^Yanlış/.test((el.textContent || '').trim())) return;
@@ -5909,7 +6037,7 @@ function restoreDirty(b){
   }
 
   /* Kategori kartlarındaki "N oyun" etiketlerini otomatik güncelle */
-  ['evMatematik','evTurkce','evMantik','evStem'].forEach(function(k){
+  ['evMatematik','evTurkce','evMantik','evStem','evIngilizce'].forEach(function(k){
     const n = document.querySelectorAll('#screen-'+k+' .game-card').length;
     const t = document.querySelector('#screen-ev .game-card[data-target="'+k+'"] .tag');
     if(t) t.textContent = n+' oyun';
@@ -6088,6 +6216,233 @@ function restoreDirty(b){
     document.getElementById('kuraName').textContent = 'Kura için hazır!';
     renderKura();
   });
+
+
+  /* ---------------- İngilizce kelime verisi ve sesli okuma ---------------- */
+  const ENG = {
+    'Renkler':[['red','kırmızı','🔴'],['blue','mavi','🔵'],['green','yeşil','🟢'],['yellow','sarı','🟡'],['orange','turuncu','🟠'],['purple','mor','🟣'],['brown','kahverengi','🟤'],['black','siyah','⚫'],['white','beyaz','⚪']],
+    'Sayılar':[['one','bir','1️⃣'],['two','iki','2️⃣'],['three','üç','3️⃣'],['four','dört','4️⃣'],['five','beş','5️⃣'],['six','altı','6️⃣'],['seven','yedi','7️⃣'],['eight','sekiz','8️⃣'],['nine','dokuz','9️⃣'],['ten','on','🔟']],
+    'Hayvanlar':[['cat','kedi','🐱'],['dog','köpek','🐶'],['bird','kuş','🐦'],['fish','balık','🐟'],['rabbit','tavşan','🐰'],['cow','inek','🐮'],['horse','at','🐴'],['duck','ördek','🦆'],['lion','aslan','🦁'],['monkey','maymun','🐵']],
+    'Meyveler':[['apple','elma','🍎'],['banana','muz','🍌'],['lemon','limon','🍋'],['grapes','üzüm','🍇'],['watermelon','karpuz','🍉'],['strawberry','çilek','🍓'],['pear','armut','🍐'],['cherry','kiraz','🍒']],
+    'Sınıf':[['pencil','kalem','✏️'],['book','kitap','📕'],['bag','çanta','🎒'],['ruler','cetvel','📏'],['scissors','makas','✂️'],['clock','saat','🕒'],['door','kapı','🚪']],
+    'Aile':[['mother','anne','👩'],['father','baba','👨'],['sister','kız kardeş','👧'],['brother','erkek kardeş','👦'],['grandmother','nine','👵'],['grandfather','dede','👴'],['baby','bebek','👶']],
+    'Vücut':[['eye','göz','👁️'],['ear','kulak','👂'],['nose','burun','👃'],['mouth','ağız','👄'],['hand','el','✋'],['foot','ayak','🦶']],
+    'Oyuncaklar':[['ball','top','⚽'],['car','araba','🚗'],['bicycle','bisiklet','🚲'],['robot','robot','🤖'],['train','tren','🚂'],['balloon','balon','🎈'],['plane','uçak','✈️'],['teddy bear','oyuncak ayı','🧸']]
+  };
+  function engAll(){
+    const out = [];
+    Object.keys(ENG).forEach(t=> ENG[t].forEach(w=> out.push({ en:w[0], tr:w[1], em:w[2], theme:t })));
+    return out;
+  }
+  function engSpeak(text){
+    if(!('speechSynthesis' in window)){ showToast('Bu cihazda ses desteği yok'); return; }
+    try{
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'en-US'; u.rate = 0.8;
+      const v = speechSynthesis.getVoices().find(x=>/^en/i.test(x.lang));
+      if(v) u.voice = v;
+      speechSynthesis.speak(u);
+    }catch(e){}
+  }
+
+  /* ---- Kelime Kartları ---- */
+  let engKartTheme = 'Renkler';
+  function renderEngKart(){
+    const themes = document.getElementById('engKartThemes');
+    themes.innerHTML = Object.keys(ENG).map(t=>'<button type="button" class="count-opt diff-opt'+(t === engKartTheme ? ' active' : '')+'" data-t="'+esc(t)+'">'+esc(t)+'</button>').join('');
+    document.getElementById('engKartGrid').innerHTML = ENG[engKartTheme].map(w=>
+      '<button type="button" class="eng-card" data-en="'+esc(w[0])+'"><span class="ee">'+w[2]+'</span><span class="en">🔊 '+esc(w[0])+'</span><span class="tr">'+esc(w[1])+'</span></button>'
+    ).join('');
+  }
+  document.getElementById('engKartThemes').addEventListener('click', e=>{
+    const b = e.target.closest('.count-opt');
+    if(!b) return;
+    engKartTheme = b.dataset.t; renderEngKart();
+  });
+  document.getElementById('engKartGrid').addEventListener('click', e=>{
+    const c = e.target.closest('.eng-card');
+    if(c) engSpeak(c.dataset.en);
+  });
+  document.getElementById('engKartToggle').addEventListener('click', ()=>{
+    const hid = document.getElementById('screen-evIngKart').classList.toggle('eng-hide-tr');
+    document.getElementById('engKartToggle').textContent = hid ? 'Türkçeleri göster' : 'Türkçeleri gizle';
+  });
+  renderEngKart();
+
+  /* ---- Çoktan seçmeli İngilizce oyunlar (ortak yapı) ---- */
+  function engMakeMC(p, key, gen){
+    const score = document.getElementById(p+'Score'), q = document.getElementById(p+'Q'), opts = document.getElementById(p+'Opts'), flash = document.getElementById(p+'Flash');
+    let sc = 0, cur = null, lock = false;
+    function next(){
+      cur = gen();
+      q.textContent = cur.q;
+      opts.innerHTML = cur.opts.map(o=>'<button type="button" class="num-tile" style="font-size:'+(cur.big ? 36 : 20)+'px;" data-v="'+esc(o.v)+'">'+esc(o.t)+'</button>').join('');
+      flash.textContent = ''; lock = false;
+    }
+    opts.addEventListener('click', e=>{
+      const b = e.target.closest('.num-tile');
+      if(!b || lock) return;
+      lock = true;
+      if(b.dataset.v === cur.ans){
+        sc++; score.textContent = sc;
+        flash.style.color = 'var(--grass-dark)'; flash.textContent = 'Doğru! ✔️';
+        evRecordProgress(key, 'correct');
+      } else {
+        flash.style.color = 'var(--coral-dark)'; flash.textContent = 'Yanlış! Doğru cevap: '+cur.ansText;
+      }
+      setTimeout(next, 1100);
+    });
+    document.getElementById(p+'New').addEventListener('click', next);
+    next();
+    return next;
+  }
+  function engPick(n, not){
+    return shuffle(engAll().filter(w=>w.en !== not)).slice(0, n);
+  }
+  let engDinleWord = '';
+  engMakeMC('evIngDinle', 'ingDinle', function(){
+    const w = engAll()[randInt(0, engAll().length - 1)];
+    engDinleWord = w.en;
+    const o = shuffle([w, ...engPick(3, w.en)]).map(x=>({ v:x.en, t:x.em }));
+    setTimeout(()=>engSpeak(w.en), 250);
+    return { q:'🎧 Kelimeyi dinle, resmi seç', big:true, ans:w.en, ansText:w.en+' '+w.em, opts:o };
+  });
+  document.getElementById('evIngDinleSay').addEventListener('click', ()=>{ if(engDinleWord) engSpeak(engDinleWord); });
+  engMakeMC('evIngEsles', 'ingEsles', function(){
+    const w = engAll()[randInt(0, engAll().length - 1)];
+    const o = shuffle([w, ...engPick(3, w.en)]).map(x=>({ v:x.en, t:x.en }));
+    return { q:w.em, ans:w.en, ansText:w.en, opts:o };
+  });
+  engMakeMC('evIngSay', 'ingSay', function(){
+    const pool = ['🍎','🍌','🐱','🐶','⚽','🌟','🚗','🎈','🍓','🐟'];
+    const n = randInt(1, 10), em = pool[randInt(0, pool.length - 1)];
+    const nums = ENG['Sayılar'];
+    const ans = nums[n - 1][0];
+    const wrong = shuffle(nums.filter(x=>x[0] !== ans)).slice(0, 3);
+    const o = shuffle([nums[n - 1], ...wrong]).map(x=>({ v:x[0], t:x[0] }));
+    return { q:Array(n).fill(em).join(' ')+'  Kaç tane?', ans:ans, ansText:ans+' ('+n+')', opts:o };
+  });
+
+  /* ---- Harfleri Sırala (İngilizce) ---- */
+  let engHarfWord = null, engHarfScore = 0;
+  function engHarfNext(){
+    const list = engAll().filter(w=>!w.en.includes(' ') && w.en.length >= 3);
+    let w, t = 0;
+    do { w = list[randInt(0, list.length - 1)]; t++; } while(engHarfWord && w.en === engHarfWord.en && t < 10);
+    engHarfWord = w;
+    let s = w.en, k = 0;
+    do { s = shuffle(w.en.split('')).join(''); k++; } while(s === w.en && k < 10);
+    document.getElementById('evIngHarfEmoji').textContent = w.em;
+    document.getElementById('evIngHarfText').textContent = s.toUpperCase();
+    document.getElementById('evIngHarfInput').value = '';
+    document.getElementById('evIngHarfFlash').textContent = '';
+  }
+  function engHarfCheck(){
+    const inp = document.getElementById('evIngHarfInput'), fl = document.getElementById('evIngHarfFlash');
+    const v = inp.value.trim().toLowerCase();
+    if(!v) return;
+    if(v === engHarfWord.en){
+      engHarfScore++; document.getElementById('evIngHarfScore').textContent = engHarfScore;
+      fl.style.color = 'var(--grass-dark)'; fl.textContent = 'Doğru! ✔️'; evRecordProgress('ingHarf', 'correct');
+      engSpeak(engHarfWord.en);
+    } else {
+      fl.style.color = 'var(--coral-dark)'; fl.textContent = 'Yanlış! Doğru cevap: '+engHarfWord.en;
+    }
+    setTimeout(engHarfNext, 1300);
+  }
+  document.getElementById('evIngHarfCheck').addEventListener('click', engHarfCheck);
+  document.getElementById('evIngHarfInput').addEventListener('keydown', e=>{ if(e.key === 'Enter') engHarfCheck(); });
+  document.getElementById('evIngHarfNew').addEventListener('click', engHarfNext);
+  engHarfNext();
+
+  /* ---------------- Balon Patlat (sınıf oyunu) ---------------- */
+  const BAL_ALPHA = {
+    tr:'abcçdefgğhıijklmnoöprsştuüvyz'.split(''),
+    en:'abcdefghijklmnopqrstuvwxyz'.split('')
+  };
+  let balSet = 'tr', balWord = '', balHint = '', balGuessed = new Set(), balWrong = 0, balOver = false, balLast = [];
+  function balPool(){
+    if(balSet === 'en') return engAll().filter(w=>!w.en.includes(' ')).map(w=>({ w:w.en, h:w.em+'  '+w.tr }));
+    return ANAGRAM_WORDS.filter(w=>w.length >= 4 && /^[a-zçğıöşü]+$/.test(w)).map(w=>({ w:w, h:'' }));
+  }
+  function balRender(){
+    document.getElementById('balBalloons').textContent = '🎈'.repeat(Math.max(0, 6 - balWrong)) + '💥'.repeat(balWrong);
+    document.getElementById('balWord').innerHTML = balWord.split('').map(ch=>
+      '<div class="bal-box">'+((balGuessed.has(ch) || (balOver && balWrong >= 6)) ? ch.toLocaleUpperCase(balSet === 'tr' ? 'tr-TR' : 'en-US') : '')+'</div>'
+    ).join('');
+    document.getElementById('balKeys').innerHTML = BAL_ALPHA[balSet].map(ch=>{
+      const cls = balGuessed.has(ch) ? (balWord.includes(ch) ? ' ok' : ' no') : '';
+      return '<button type="button" class="num-tile bal-key'+cls+'" data-k="'+ch+'">'+ch.toLocaleUpperCase(balSet === 'tr' ? 'tr-TR' : 'en-US')+'</button>';
+    }).join('');
+  }
+  function balNew(){
+    const pool = balPool();
+    let it, t = 0;
+    do { it = pool[randInt(0, pool.length - 1)]; t++; } while(balLast.includes(it.w) && t < 30);
+    balLast.push(it.w); if(balLast.length > 12) balLast.shift();
+    balWord = it.w; balHint = it.h; balGuessed = new Set(); balWrong = 0; balOver = false;
+    const msg = document.getElementById('balMsg');
+    msg.textContent = '';
+    document.getElementById('balAward').style.display = 'none';
+    document.getElementById('balAward').disabled = false;
+    balRender();
+  }
+  function balCheckEnd(){
+    const msg = document.getElementById('balMsg');
+    if(balWord.split('').every(ch=>balGuessed.has(ch))){
+      balOver = true; balRender();
+      msg.style.color = 'var(--grass-dark)'; msg.textContent = 'Sınıf kazandı! 🎉 Kelime: '+balWord.toLocaleUpperCase(balSet === 'tr' ? 'tr-TR' : 'en-US');
+      document.getElementById('balAward').style.display = 'inline-block';
+      if(balSet === 'en') engSpeak(balWord);
+    } else if(balWrong >= 6){
+      balOver = true; balRender();
+      msg.style.color = 'var(--coral-dark)'; msg.textContent = 'Balonlar bitti! Kelime: '+balWord.toLocaleUpperCase(balSet === 'tr' ? 'tr-TR' : 'en-US');
+    }
+  }
+  function balPress(ch){
+    if(balOver || balGuessed.has(ch) || !BAL_ALPHA[balSet].includes(ch)) return;
+    balGuessed.add(ch);
+    if(!balWord.includes(ch)) balWrong++;
+    balRender(); balCheckEnd();
+  }
+  document.getElementById('balKeys').addEventListener('click', e=>{
+    const b = e.target.closest('.bal-key');
+    if(b) balPress(b.dataset.k);
+  });
+  document.addEventListener('keydown', e=>{
+    if(currentScreenId !== 'sBalon' || e.ctrlKey || e.metaKey || e.altKey) return;
+    balPress(e.key.toLocaleLowerCase(balSet === 'tr' ? 'tr-TR' : 'en-US'));
+  });
+  document.getElementById('balSetOpts').addEventListener('click', e=>{
+    const b = e.target.closest('.count-opt');
+    if(!b) return;
+    balSet = b.dataset.s;
+    document.querySelectorAll('#balSetOpts .count-opt').forEach(x=>x.classList.toggle('active', x === b));
+    balNew();
+  });
+  document.getElementById('balNew').addEventListener('click', balNew);
+  document.getElementById('balHint').addEventListener('click', ()=>{
+    if(balOver) return;
+    const msg = document.getElementById('balMsg');
+    if(balSet === 'en'){
+      msg.style.color = 'var(--ink)'; msg.textContent = 'İpucu: '+balHint;
+    } else {
+      const left = balWord.split('').filter(ch=>!balGuessed.has(ch));
+      if(!left.length) return;
+      balPress(left[randInt(0, left.length - 1)]);
+      if(!balOver){ msg.style.color = 'var(--ink)'; msg.textContent = 'İpucu verildi, bir balon patladı.'; }
+    }
+  });
+  document.getElementById('balAward').addEventListener('click', ()=>{
+    const tally = {};
+    sPresent().forEach(s=>{ tally[s.id] = 2; });
+    sAward(tally, 'Balon Patlat');
+    document.getElementById('balAward').disabled = true;
+  });
+  document.getElementById('sGoBalon').addEventListener('click', ()=>requireAuth(()=>{ balNew(); showScreen('sBalon'); }));
+  document.getElementById('sGoEngKart').addEventListener('click', ()=>requireAuth(()=>showScreen('evIngKart')));
+  balNew();
 
   /* ---------------- Initial render ---------------- */
   renderStudentList();
