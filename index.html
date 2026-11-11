@@ -397,7 +397,7 @@
       <button class="game-card" data-target="evIngilizce">
         <span class="emoji">🇬🇧</span>
         <h3>İngilizce</h3>
-        <p>Kelime kartları, dinleyip seçme, resim-kelime eşleştirme, harf sıralama ve sayılar.</p>
+        <p>Kelime kartları, dinleyip seçme, resim-kelime eşleştirme ve harf sıralama.</p>
         <span class="tag" style="background:var(--coral-dark)">5 oyun</span>
       </button>
     </div>
@@ -1719,8 +1719,7 @@
       <button class="game-card" data-target="evIngDinle"><span class="emoji">🎧</span><h3>Dinle ve Seç</h3><p>Kelimeyi dinle, doğru resmi bul.</p><span class="tag" style="background:var(--sky-dark)">Bireysel</span></button>
       <button class="game-card" data-target="evIngEsles"><span class="emoji">🖼️</span><h3>Resim ve Kelime</h3><p>Resme bak, İngilizcesini seç.</p><span class="tag" style="background:var(--grass-dark)">Bireysel</span></button>
       <button class="game-card" data-target="evIngHarf"><span class="emoji">🔤</span><h3>Harfleri Sırala</h3><p>Karışık harflerden İngilizce kelimeyi bul.</p><span class="tag" style="background:var(--grape-dark)">Bireysel</span></button>
-      <button class="game-card" data-target="evIngSay"><span class="emoji">🔢</span><h3>Say ve Bul</h3><p>Resimleri say, sayının İngilizcesini seç.</p><span class="tag" style="background:var(--coral-dark)">Bireysel</span></button>
-    </div>
+          </div>
   </section>
 
   <section class="screen" id="screen-evIngKart">
@@ -1756,19 +1755,7 @@
       <div class="row" style="justify-content:center; margin-top:14px;"><button class="btn ghost" id="evIngEslesNew">Yeni Soru</button></div>
     </div>
   </section>
-  <section class="screen" id="screen-evIngSay">
-    <h2 class="game-title">🔢 Say ve Bul</h2>
-    <p class="game-desc">Resimleri say, sayının İngilizcesini seç.</p>
-    <div class="panel" style="text-align:center;">
-      <div class="timer-count"><div class="stat"><div class="num" id="evIngSayScore">0</div><div class="lbl">DOĞRU</div></div></div>
-      
-      <div class="problem-box"><div class="problem-text" id="evIngSayQ" style="font-size:clamp(28px,5vw,44px);">-</div></div>
-      <div class="chip-list" id="evIngSayOpts" style="justify-content:center;"></div>
-      <div class="flash-msg" id="evIngSayFlash"></div>
-      <div class="row" style="justify-content:center; margin-top:14px;"><button class="btn ghost" id="evIngSayNew">Yeni Soru</button></div>
-    </div>
-  </section>
-  <section class="screen" id="screen-evIngHarf">
+    <section class="screen" id="screen-evIngHarf">
     <h2 class="game-title">🔤 Harfleri Sırala</h2>
     <p class="game-desc">Karışık harflerden İngilizce kelimeyi bul. Resim sana yardım eder.</p>
     <div class="panel" style="text-align:center;">
@@ -1791,6 +1778,7 @@
         <button type="button" class="count-opt diff-opt active" data-s="tr">Türkçe kelimeler</button>
         <button type="button" class="count-opt diff-opt" data-s="en">İngilizce kelimeler</button>
       </div>
+      <div class="turn-banner" id="balTurn"></div>
       <div class="bal-balloons" id="balBalloons"></div>
       <div class="bal-word" id="balWord"></div>
       <div class="flash-msg" id="balMsg"></div>
@@ -1897,6 +1885,8 @@
 <script>
 (function(){
   "use strict";
+  let sActive = null;   /* aktif grup modu */
+  const sGM = {};       /* oyun başına Tüm sınıf / Gruplara böl ayarı */
 
   /* ---------------- Firebase (Firestore) persistence ---------------- */
   const db = window.__kivilcimDb || null;
@@ -2159,7 +2149,7 @@ function restoreDirty(b){
   const backBtn = document.getElementById('backBtn');
   const headerTitle = document.getElementById('gameHeaderTitle');
   const titles = {
-    kura:'🎲 Kura', evIngilizce:'🇬🇧 İngilizce', evIngKart:'🃏 Kelime Kartları', evIngDinle:'🎧 Dinle ve Seç', evIngEsles:'🖼️ Resim ve Kelime', evIngHarf:'🔤 Harfleri Sırala', evIngSay:'🔢 Say ve Bul', sBalon:'🎈 Balon Patlat', sinif:'🏫 Sınıf Etkinlikleri', ev:'🏠 Ev Etkinlikleri',
+    kura:'🎲 Kura', evIngilizce:'🇬🇧 İngilizce', evIngKart:'🃏 Kelime Kartları', evIngDinle:'🎧 Dinle ve Seç', evIngEsles:'🖼️ Resim ve Kelime', evIngHarf:'🔤 Harfleri Sırala', sBalon:'🎈 Balon Patlat', sinif:'🏫 Sınıf Etkinlikleri', ev:'🏠 Ev Etkinlikleri',
     evMatematik:'🔢 Matematik', evTurkce:'📖 Türkçe', evMantik:'🧠 Mantık',
     evSayi:'⚡ Sayı Şimşeği (Ev)', ev24:"🎯 24'e Ulaş", evOruntu:'🧩 Sayı Örüntüsü Avcısı',
     evYuksekAlcak:'🔼 Yüksek mi Alçak mı', evSaatPara:'🕒 Saat ve Para Problemleri',
@@ -2173,7 +2163,7 @@ function restoreDirty(b){
     sayi:'🔢 Sayı Şimşeği', bireysel:'🏫 Sınıf Yarışmaları', sKart:'🟥 Kart Yarışması', sSira:'🎯 Herkese Sıra', sCark:'🎡 Çark ve Zamanlayıcı'
   };
   const PARENT = {
-    kura:'home', evIngilizce:'ev', evIngKart:'evIngilizce', evIngDinle:'evIngilizce', evIngEsles:'evIngilizce', evIngHarf:'evIngilizce', evIngSay:'evIngilizce', sBalon:'bireysel', sinif:'home', ev:'home',
+    kura:'home', evIngilizce:'ev', evIngKart:'evIngilizce', evIngDinle:'evIngilizce', evIngEsles:'evIngilizce', evIngHarf:'evIngilizce', sBalon:'bireysel', sinif:'home', ev:'home',
     evMatematik:'ev', evTurkce:'ev', evMantik:'ev',
     evSayi:'evMatematik', ev24:'evMatematik', evOruntu:'evMatematik',
     evYuksekAlcak:'evMatematik', evSaatPara:'evMatematik',
@@ -2213,6 +2203,7 @@ function restoreDirty(b){
     if(id === 'bireysel') sRenderAbsent();
     if(id !== 'kura' && kuraBusy){ clearTimeout(kuraTimer); kuraBusy = false; }
     if(id === 'kura') renderKura();
+    sActive = (sGM[id] && sGM[id].mode === 'group' && sGM[id].groups.length) ? sGM[id].groups : null;
     if(id === 'ev') renderEvStudentSelect();
     if(id === 'arsiv') renderArsivList();
     if(id === 'veli') renderVeliSelect();
@@ -2355,7 +2346,7 @@ function restoreDirty(b){
   const EV_GAME_LABELS = {
     sayiEv:'Sayı Şimşeği (Ev)', oruntu:'Sayı Örüntüsü Avcısı', yuksekAlcak:'Yüksek mi Alçak mı',
     saatPara:'Saat ve Para Problemleri', zincirTC:"24'e Ulaş (Toplama-Çıkarma)", zincirTCC:"24'e Ulaş (Toplama-Çıkarma-Çarpma)",
-    ingDinle:'Dinle ve Seç (İngilizce)', ingEsles:'Resim ve Kelime (İngilizce)', ingHarf:'Harfleri Sırala (İngilizce)', ingSay:'Say ve Bul (İngilizce)',
+    ingDinle:'Dinle ve Seç (İngilizce)', ingEsles:'Resim ve Kelime (İngilizce)', ingHarf:'Harfleri Sırala (İngilizce)',
     anagram:'Anagram', esZit:'Eş - Zıt Anlam', cumle:'Cümle Tamamlama', hece:'Hecelere Ayırma', noktalama:'Noktalama',
     sekilOruntu:'Şekil Örüntüsü', siralama:'Sıralama Bulmacası', mantikZincir:'Mantık Zincirleri', dedektif:'Sayı Dedektifi', metin:'Kısa Metin, 3 Soru', robot:'Robot Labirenti', kural:'Gizli Kural Makinesi', sehir:'Şehir Kurucu', kopru:'Mühendis Köprüsü', batar:'Batar mı Yüzer mi?', golge:'Gölge Avcısı', piramit:'Sayı Piramidi', denge:'Denge Terazisi', kod:'Kod Çözücü', algo:'Algoritma Aşçısı', grafik:'Grafik Kaşifi', hikaye:'Hikâye Mimarı', kacis:'Kaçış Odası', piksel:'Piksel Ressamı'
   };
@@ -2410,7 +2401,6 @@ function restoreDirty(b){
     ['ingDinle','correct','🎧 Dinle ve Seç (İngilizce)','doğru cevap'],
     ['ingEsles','correct','🖼️ Resim ve Kelime (İngilizce)','doğru cevap'],
     ['ingHarf','correct','🔤 Harfleri Sırala (İngilizce)','doğru cevap'],
-    ['ingSay','correct','🔢 Say ve Bul (İngilizce)','doğru cevap'],
     ['algo','correct','🍳 Algoritma Aşçısı','kez doğru sıraladı'],
     ['grafik','correct','📊 Grafik Kaşifi','doğru cevap'],
     ['hikaye','correct','🏗️ Hikâye Mimarı','kez doğru sıraladı'],
@@ -4975,7 +4965,7 @@ function restoreDirty(b){
     pyInput.placeholder = bl.length > 1 ? '❓1 kaç?' : '❓ kaç?';
   }
   /* ---- 📓 Hata Defteri ---- */
-  const EV_SCREEN_KEY = {evIngDinle:'ingDinle', evIngEsles:'ingEsles', evIngHarf:'ingHarf', evIngSay:'ingSay', evSayi:'sayiEv', evOruntu:'oruntu', evYuksekAlcak:'yuksekAlcak', evSaatPara:'saatPara', evAnagram:'anagram', evEsZit:'esZit', evCumle:'cumle', evHece:'hece', evNoktalama:'noktalama', evSekilOruntu:'sekilOruntu', evSiralama:'siralama', evZincir:'mantikZincir', evDedektif:'dedektif', evMetin:'metin', evKural:'kural', evGolge:'golge', evPiramit:'piramit', evDenge:'denge', evAlgo:'algo', evGrafik:'grafik', evHikaye:'hikaye', evKacis:'kacis', evPiksel:'piksel'};
+  const EV_SCREEN_KEY = {evIngDinle:'ingDinle', evIngEsles:'ingEsles', evIngHarf:'ingHarf', evSayi:'sayiEv', evOruntu:'oruntu', evYuksekAlcak:'yuksekAlcak', evSaatPara:'saatPara', evAnagram:'anagram', evEsZit:'esZit', evCumle:'cumle', evHece:'hece', evNoktalama:'noktalama', evSekilOruntu:'sekilOruntu', evSiralama:'siralama', evZincir:'mantikZincir', evDedektif:'dedektif', evMetin:'metin', evKural:'kural', evGolge:'golge', evPiramit:'piramit', evDenge:'denge', evAlgo:'algo', evGrafik:'grafik', evHikaye:'hikaye', evKacis:'kacis', evPiksel:'piksel'};
   function evWrongLog(el){
     if(!/^ev/.test(currentScreenId) || currentEvStudentId == null) return;
     if(!/^Yanlış/.test((el.textContent || '').trim())) return;
@@ -5376,7 +5366,7 @@ function restoreDirty(b){
     sRenderAbsent();
   });
   function sRosterRender(el, marked){
-    el.innerHTML = sPresent().map(s=>'<button type="button" class="num-tile" data-id="'+s.id+'" style="'+SN+(marked.has(s.id) ? 'background:var(--grass); color:#fff;' : '')+'">'+(marked.has(s.id) ? '✓ ' : '')+esc(s.name)+'</button>').join('');
+    el.innerHTML = sUnits().map(s=>'<button type="button" class="num-tile" data-id="'+s.id+'" style="'+SN+(marked.has(s.id) ? 'background:var(--grass); color:#fff;' : '')+'">'+(marked.has(s.id) ? '✓ ' : '')+esc(s.name)+'</button>').join('');
   }
   function sPick(contId, cb){
     document.getElementById(contId).addEventListener('click', function(e){
@@ -5387,6 +5377,13 @@ function restoreDirty(b){
     });
   }
   function sAward(tally, label){
+    const flat = {};
+    Object.keys(tally).forEach(function(k){
+      const gid = parseInt(k,10), pp = tally[k];
+      if(gid < 0){ const g = (sActive || []).find(x=>x.id === gid); if(g) g.members.forEach(m=>{ flat[m] = (flat[m] || 0) + pp; }); }
+      else flat[gid] = (flat[gid] || 0) + pp;
+    });
+    tally = flat;
     Object.keys(tally).forEach(function(k){
       const s = findStudentById(parseInt(k,10)), p = tally[k];
       if(!s || p <= 0 || isAbsentToday(s.id)) return;
@@ -5399,7 +5396,7 @@ function restoreDirty(b){
     showToast('Puanlar profillere işlendi ✔️');
   }
   function sSummary(el, tally, extra){
-    const rows = sPresent().map(s=>({ n:s.name, p:tally[s.id] || 0 })).sort((a,b)=>b.p - a.p);
+    const rows = sUnits().map(s=>({ n:s.name, p:tally[s.id] || 0 })).sort((a,b)=>b.p - a.p);
     el.innerHTML = '<div class="ranking-list">' + rows.map((r,i)=>'<div class="rank-item"><span class="rank-medal">'+medalFor(i)+'</span><span class="rank-name">'+esc(r.n)+'</span><span class="rank-score">'+r.p+' puan</span></div>').join('') + '</div>' + (extra || '');
   }
   function sqMakeOld(topic, lvl){
@@ -5433,7 +5430,7 @@ function restoreDirty(b){
     document.getElementById('skReveal').style.display = 'inline-block';
   }
   document.getElementById('skStart').addEventListener('click', function(){
-    if(!sPresent().length) return;
+    if(!sUnits().length) return;
     const qs = [], seen = new Set();
     for(let t = 0; t < 300 && qs.length < skCfg.n; t++){ const q = sqMake(skCfg.topic, skCfg.lvl); if(!seen.has(q.q)){ seen.add(q.q); qs.push(q); } }
     sk = { qs:qs, i:0, tally:{}, results:[], marked:new Set(), revealed:false, awarded:false };
@@ -5460,7 +5457,7 @@ function restoreDirty(b){
   });
   document.getElementById('skAll').addEventListener('click', function(){
     const kp = sk.qs[sk.i].pts || 5;
-    sPresent().forEach(s=>{ if(!sk.marked.has(s.id)){ sk.marked.add(s.id); sGive(s.id, kp, 'Kart Yarışması', true); } });
+    sUnits().forEach(s=>{ if(!sk.marked.has(s.id)){ sk.marked.add(s.id); sGive(s.id, kp, 'Kart Yarışması', true); } });
     showToast('Herkese +'+kp+' puan işlendi');
     sRosterRender(document.getElementById('skRoster'), sk.marked);
   });
@@ -5472,7 +5469,7 @@ function restoreDirty(b){
     sRosterRender(document.getElementById('skRoster'), sk.marked);
   });
   document.getElementById('skNext').addEventListener('click', function(){
-    sk.results.push({ q:sk.qs[sk.i].q, c:sk.marked.size, p:sPresent().length });
+    sk.results.push({ q:sk.qs[sk.i].q, c:sk.marked.size, p:sUnits().length });
     sk.marked.forEach(id=>{ sk.tally[id] = (sk.tally[id] || 0) + (sk.qs[sk.i].pts || 5); });
     sk.i++;
     if(sk.i < sk.qs.length){ skShow(); return; }
@@ -5537,7 +5534,7 @@ function restoreDirty(b){
     sSub('sSira', 'ssEnd');
   }
   document.getElementById('ssStart').addEventListener('click', function(){
-    const all = shuffle(sPresent());
+    const all = shuffle(sUnits());
     if(!all.length) return;
     ss = { all:all, queue:all.slice(), res:{}, cur:null, q:null, tally:{}, awarded:false };
     sSub('sSira', 'ssPlay'); ssShow();
@@ -5724,7 +5721,7 @@ function restoreDirty(b){
   let ckBusy = false;
   document.getElementById('sGoCark').addEventListener('click', ()=>requireAuth(()=>showScreen('sCark')));
   document.getElementById('ckSpin').addEventListener('click', function(){
-    const p = sPresent();
+    const p = sUnits();
     if(ckBusy || !p.length) return;
     ckBusy = true;
     const el = document.getElementById('ckName'), pick = p[randInt(0, p.length-1)];
@@ -5765,6 +5762,13 @@ function restoreDirty(b){
     return q;
   }
   function sGive(id, delta, label, quiet){
+    if(id < 0){
+      const g = (sActive || []).find(x=>x.id === id);
+      if(!g) return;
+      g.members.forEach(m=>sGive(m, delta, label+' ('+g.name+')', true));
+      if(!quiet) showToast(g.name+': '+(delta > 0 ? '+' : '')+delta+' puan (her üyeye)');
+      return;
+    }
     const s = findStudentById(id);
     if(!s) return;
     if(delta > 0 && isAbsentToday(id)) return;
@@ -6219,16 +6223,7 @@ function restoreDirty(b){
 
 
   /* ---------------- İngilizce kelime verisi ve sesli okuma ---------------- */
-  const ENG = {
-    'Renkler':[['red','kırmızı','🔴'],['blue','mavi','🔵'],['green','yeşil','🟢'],['yellow','sarı','🟡'],['orange','turuncu','🟠'],['purple','mor','🟣'],['brown','kahverengi','🟤'],['black','siyah','⚫'],['white','beyaz','⚪']],
-    'Sayılar':[['one','bir','1️⃣'],['two','iki','2️⃣'],['three','üç','3️⃣'],['four','dört','4️⃣'],['five','beş','5️⃣'],['six','altı','6️⃣'],['seven','yedi','7️⃣'],['eight','sekiz','8️⃣'],['nine','dokuz','9️⃣'],['ten','on','🔟']],
-    'Hayvanlar':[['cat','kedi','🐱'],['dog','köpek','🐶'],['bird','kuş','🐦'],['fish','balık','🐟'],['rabbit','tavşan','🐰'],['cow','inek','🐮'],['horse','at','🐴'],['duck','ördek','🦆'],['lion','aslan','🦁'],['monkey','maymun','🐵']],
-    'Meyveler':[['apple','elma','🍎'],['banana','muz','🍌'],['lemon','limon','🍋'],['grapes','üzüm','🍇'],['watermelon','karpuz','🍉'],['strawberry','çilek','🍓'],['pear','armut','🍐'],['cherry','kiraz','🍒']],
-    'Sınıf':[['pencil','kalem','✏️'],['book','kitap','📕'],['bag','çanta','🎒'],['ruler','cetvel','📏'],['scissors','makas','✂️'],['clock','saat','🕒'],['door','kapı','🚪']],
-    'Aile':[['mother','anne','👩'],['father','baba','👨'],['sister','kız kardeş','👧'],['brother','erkek kardeş','👦'],['grandmother','nine','👵'],['grandfather','dede','👴'],['baby','bebek','👶']],
-    'Vücut':[['eye','göz','👁️'],['ear','kulak','👂'],['nose','burun','👃'],['mouth','ağız','👄'],['hand','el','✋'],['foot','ayak','🦶']],
-    'Oyuncaklar':[['ball','top','⚽'],['car','araba','🚗'],['bicycle','bisiklet','🚲'],['robot','robot','🤖'],['train','tren','🚂'],['balloon','balon','🎈'],['plane','uçak','✈️'],['teddy bear','oyuncak ayı','🧸']]
-  };
+  const ENG = {"Renkler": [["red", "kırmızı", "🔴"], ["blue", "mavi", "🔵"], ["green", "yeşil", "🟢"], ["yellow", "sarı", "🟡"], ["orange", "turuncu", "🟠"], ["purple", "mor", "🟣"], ["brown", "kahverengi", "🟤"], ["black", "siyah", "⚫"], ["white", "beyaz", "⚪"]], "Sayılar": [["one", "bir", "1️⃣"], ["two", "iki", "2️⃣"], ["three", "üç", "3️⃣"], ["four", "dört", "4️⃣"], ["five", "beş", "5️⃣"], ["six", "altı", "6️⃣"], ["seven", "yedi", "7️⃣"], ["eight", "sekiz", "8️⃣"], ["nine", "dokuz", "9️⃣"], ["ten", "on", "🔟"]], "Hayvanlar": [["cat", "kedi", "🐱"], ["dog", "köpek", "🐶"], ["bird", "kuş", "🐦"], ["fish", "balık", "🐟"], ["rabbit", "tavşan", "🐰"], ["cow", "inek", "🐮"], ["horse", "at", "🐴"], ["duck", "ördek", "🦆"], ["lion", "aslan", "🦁"], ["monkey", "maymun", "🐵"], ["sheep", "koyun", "🐑"], ["frog", "kurbağa", "🐸"], ["bee", "arı", "🐝"], ["butterfly", "kelebek", "🦋"], ["elephant", "fil", "🐘"], ["tiger", "kaplan", "🐯"], ["bear", "ayı", "🐻"], ["turtle", "kaplumbağa", "🐢"], ["snake", "yılan", "🐍"], ["giraffe", "zürafa", "🦒"], ["penguin", "penguen", "🐧"], ["chicken", "tavuk", "🐔"], ["mouse", "fare", "🐭"], ["owl", "baykuş", "🦉"], ["dolphin", "yunus", "🐬"]], "Meyveler": [["apple", "elma", "🍎"], ["banana", "muz", "🍌"], ["lemon", "limon", "🍋"], ["grapes", "üzüm", "🍇"], ["watermelon", "karpuz", "🍉"], ["strawberry", "çilek", "🍓"], ["pear", "armut", "🍐"], ["cherry", "kiraz", "🍒"], ["peach", "şeftali", "🍑"], ["pineapple", "ananas", "🍍"], ["melon", "kavun", "🍈"], ["coconut", "hindistan cevizi", "🥥"], ["kiwi", "kivi", "🥝"]], "Yiyecekler": [["bread", "ekmek", "🍞"], ["milk", "süt", "🥛"], ["egg", "yumurta", "🥚"], ["cheese", "peynir", "🧀"], ["water", "su", "💧"], ["cake", "pasta", "🍰"], ["pizza", "pizza", "🍕"], ["ice cream", "dondurma", "🍦"], ["cookie", "kurabiye", "🍪"], ["soup", "çorba", "🍲"], ["rice", "pilav", "🍚"], ["honey", "bal", "🍯"], ["tomato", "domates", "🍅"], ["carrot", "havuç", "🥕"], ["potato", "patates", "🥔"], ["corn", "mısır", "🌽"]], "Giysiler": [["hat", "şapka", "👒"], ["shoes", "ayakkabı", "👟"], ["shirt", "tişört", "👕"], ["dress", "elbise", "👗"], ["socks", "çorap", "🧦"], ["coat", "mont", "🧥"], ["glasses", "gözlük", "👓"], ["jeans", "pantolon", "👖"], ["gloves", "eldiven", "🧤"], ["scarf", "atkı", "🧣"]], "Doğa ve Hava": [["sun", "güneş", "☀️"], ["moon", "ay", "🌙"], ["star", "yıldız", "⭐"], ["tree", "ağaç", "🌳"], ["flower", "çiçek", "🌸"], ["rain", "yağmur", "🌧️"], ["snow", "kar", "❄️"], ["cloud", "bulut", "☁️"], ["rainbow", "gökkuşağı", "🌈"], ["mountain", "dağ", "⛰️"], ["sea", "deniz", "🌊"], ["wind", "rüzgâr", "💨"]], "Taşıtlar": [["car", "araba", "🚗"], ["bus", "otobüs", "🚌"], ["taxi", "taksi", "🚕"], ["train", "tren", "🚂"], ["plane", "uçak", "✈️"], ["boat", "tekne", "⛵"], ["ship", "gemi", "🚢"], ["helicopter", "helikopter", "🚁"], ["truck", "kamyon", "🚚"], ["bicycle", "bisiklet", "🚲"], ["motorcycle", "motosiklet", "🏍️"], ["ambulance", "ambulans", "🚑"], ["tractor", "traktör", "🚜"], ["rocket", "roket", "🚀"]], "Sınıf": [["pencil", "kalem", "✏️"], ["pen", "tükenmez kalem", "🖊️"], ["book", "kitap", "📕"], ["notebook", "defter", "📓"], ["bag", "çanta", "🎒"], ["ruler", "cetvel", "📏"], ["scissors", "makas", "✂️"], ["clock", "saat", "🕒"], ["door", "kapı", "🚪"], ["globe", "dünya", "🌍"], ["computer", "bilgisayar", "💻"]], "Aile": [["mother", "anne", "👩"], ["father", "baba", "👨"], ["sister", "kız kardeş", "👧"], ["brother", "erkek kardeş", "👦"], ["grandmother", "nine", "👵"], ["grandfather", "dede", "👴"], ["baby", "bebek", "👶"]], "Vücut": [["eye", "göz", "👁️"], ["ear", "kulak", "👂"], ["nose", "burun", "👃"], ["mouth", "ağız", "👄"], ["hand", "el", "✋"], ["foot", "ayak", "🦶"], ["leg", "bacak", "🦵"], ["tooth", "diş", "🦷"], ["brain", "beyin", "🧠"], ["heart", "kalp", "❤️"]], "Duygular": [["happy", "mutlu", "😊"], ["sad", "üzgün", "😢"], ["angry", "kızgın", "😠"], ["sleepy", "uykulu", "😴"], ["surprised", "şaşırmış", "😮"], ["scared", "korkmuş", "😨"], ["cold", "üşümüş", "🥶"], ["laughing", "gülen", "😂"]], "Evim": [["house", "ev", "🏠"], ["bed", "yatak", "🛏️"], ["sofa", "koltuk", "🛋️"], ["key", "anahtar", "🔑"], ["phone", "telefon", "📱"], ["television", "televizyon", "📺"], ["light", "ışık", "💡"]], "Oyuncaklar": [["ball", "top", "⚽"], ["robot", "robot", "🤖"], ["balloon", "balon", "🎈"], ["teddy bear", "oyuncak ayı", "🧸"], ["drum", "davul", "🥁"], ["guitar", "gitar", "🎸"], ["piano", "piyano", "🎹"], ["gift", "hediye", "🎁"], ["puzzle", "yapboz", "🧩"]]};
   function engAll(){
     const out = [];
     Object.keys(ENG).forEach(t=> ENG[t].forEach(w=> out.push({ en:w[0], tr:w[1], em:w[2], theme:t })));
@@ -6314,17 +6309,7 @@ function restoreDirty(b){
     const o = shuffle([w, ...engPick(3, w.en)]).map(x=>({ v:x.en, t:x.en }));
     return { q:w.em, ans:w.en, ansText:w.en, opts:o };
   });
-  engMakeMC('evIngSay', 'ingSay', function(){
-    const pool = ['🍎','🍌','🐱','🐶','⚽','🌟','🚗','🎈','🍓','🐟'];
-    const n = randInt(1, 10), em = pool[randInt(0, pool.length - 1)];
-    const nums = ENG['Sayılar'];
-    const ans = nums[n - 1][0];
-    const wrong = shuffle(nums.filter(x=>x[0] !== ans)).slice(0, 3);
-    const o = shuffle([nums[n - 1], ...wrong]).map(x=>({ v:x[0], t:x[0] }));
-    return { q:Array(n).fill(em).join(' ')+'  Kaç tane?', ans:ans, ansText:ans+' ('+n+')', opts:o };
-  });
-
-  /* ---- Harfleri Sırala (İngilizce) ---- */
+/* ---- Harfleri Sırala (İngilizce) ---- */
   let engHarfWord = null, engHarfScore = 0;
   function engHarfNext(){
     const list = engAll().filter(w=>!w.en.includes(' ') && w.en.length >= 3);
@@ -6361,12 +6346,13 @@ function restoreDirty(b){
     tr:'abcçdefgğhıijklmnoöprsştuüvyz'.split(''),
     en:'abcdefghijklmnopqrstuvwxyz'.split('')
   };
-  let balSet = 'tr', balWord = '', balHint = '', balGuessed = new Set(), balWrong = 0, balOver = false, balLast = [];
+  let balSet = 'tr', balWord = '', balHint = '', balGuessed = new Set(), balWrong = 0, balOver = false, balLast = [], balTurn = 0, balActor = null;
   function balPool(){
     if(balSet === 'en') return engAll().filter(w=>!w.en.includes(' ')).map(w=>({ w:w.en, h:w.em+'  '+w.tr }));
     return ANAGRAM_WORDS.filter(w=>w.length >= 4 && /^[a-zçğıöşü]+$/.test(w)).map(w=>({ w:w, h:'' }));
   }
   function balRender(){
+    document.getElementById('balTurn').textContent = (sActive && !balOver) ? '🧩 Sıra: '+sActive[balTurn % sActive.length].name : '';
     document.getElementById('balBalloons').textContent = '🎈'.repeat(Math.max(0, 6 - balWrong)) + '💥'.repeat(balWrong);
     document.getElementById('balWord').innerHTML = balWord.split('').map(ch=>
       '<div class="bal-box">'+((balGuessed.has(ch) || (balOver && balWrong >= 6)) ? ch.toLocaleUpperCase(balSet === 'tr' ? 'tr-TR' : 'en-US') : '')+'</div>'
@@ -6381,7 +6367,7 @@ function restoreDirty(b){
     let it, t = 0;
     do { it = pool[randInt(0, pool.length - 1)]; t++; } while(balLast.includes(it.w) && t < 30);
     balLast.push(it.w); if(balLast.length > 12) balLast.shift();
-    balWord = it.w; balHint = it.h; balGuessed = new Set(); balWrong = 0; balOver = false;
+    balWord = it.w; balHint = it.h; balGuessed = new Set(); balWrong = 0; balOver = false; balTurn = 0; balActor = null;
     const msg = document.getElementById('balMsg');
     msg.textContent = '';
     document.getElementById('balAward').style.display = 'none';
@@ -6392,7 +6378,9 @@ function restoreDirty(b){
     const msg = document.getElementById('balMsg');
     if(balWord.split('').every(ch=>balGuessed.has(ch))){
       balOver = true; balRender();
-      msg.style.color = 'var(--grass-dark)'; msg.textContent = 'Sınıf kazandı! 🎉 Kelime: '+balWord.toLocaleUpperCase(balSet === 'tr' ? 'tr-TR' : 'en-US');
+      const bw = balWord.toLocaleUpperCase(balSet === 'tr' ? 'tr-TR' : 'en-US');
+      msg.style.color = 'var(--grass-dark)'; msg.textContent = (sActive && balActor) ? '🎉 '+balActor.name+' son harfi buldu! Kelime: '+bw : 'Sınıf kazandı! 🎉 Kelime: '+bw;
+      document.getElementById('balAward').textContent = (sActive && balActor) ? '🎁 '+balActor.name+' üyelerine +3 puan' : '🎁 Tüm sınıfa +2 puan';
       document.getElementById('balAward').style.display = 'inline-block';
       if(balSet === 'en') engSpeak(balWord);
     } else if(balWrong >= 6){
@@ -6402,8 +6390,10 @@ function restoreDirty(b){
   }
   function balPress(ch){
     if(balOver || balGuessed.has(ch) || !BAL_ALPHA[balSet].includes(ch)) return;
+    balActor = sActive ? sActive[balTurn % sActive.length] : null;
     balGuessed.add(ch);
     if(!balWord.includes(ch)) balWrong++;
+    if(sActive) balTurn++;
     balRender(); balCheckEnd();
   }
   document.getElementById('balKeys').addEventListener('click', e=>{
@@ -6436,13 +6426,62 @@ function restoreDirty(b){
   });
   document.getElementById('balAward').addEventListener('click', ()=>{
     const tally = {};
-    sPresent().forEach(s=>{ tally[s.id] = 2; });
+    if(sActive && balActor){ tally[balActor.id] = 3; } else { sPresent().forEach(s=>{ tally[s.id] = 2; }); }
     sAward(tally, 'Balon Patlat');
     document.getElementById('balAward').disabled = true;
   });
   document.getElementById('sGoBalon').addEventListener('click', ()=>requireAuth(()=>{ balNew(); showScreen('sBalon'); }));
   document.getElementById('sGoEngKart').addEventListener('click', ()=>requireAuth(()=>showScreen('evIngKart')));
   balNew();
+
+
+  /* ---------------- Sınıf oyunları: Tüm sınıf / Gruplara böl ---------------- */
+  function sUnits(){
+    if(sActive) return sActive.map(g=>({ id:g.id, name:g.name, members:g.members }));
+    return sPresent();
+  }
+  function sModeBox(screenId, afterSel, onChange){
+    const st = sGM[screenId] = { mode:'all', n:3, groups:[] };
+    const box = document.createElement('div');
+    box.className = 'panel';
+    box.innerHTML = '<div class="field-label">Nasıl oynayalım?</div>'+
+      '<div class="count-options"><button type="button" class="count-opt diff-opt active" data-m="all">👥 Tüm sınıfla</button><button type="button" class="count-opt diff-opt" data-m="group">🧩 Gruplara böl</button></div>'+
+      '<div class="sgm-group" style="display:none;"><div class="row"><label class="field-label">Grup sayısı <input type="number" class="field sgm-n" min="2" max="10" value="3" style="max-width:90px;"></label>'+
+      '<button type="button" class="btn sky sgm-make">🎲 Grupları oluştur</button></div><div class="group-cards sgm-list"></div></div>';
+    document.querySelector(afterSel).after(box);
+    const gbox = box.querySelector('.sgm-group'), list = box.querySelector('.sgm-list'), nIn = box.querySelector('.sgm-n');
+    function apply(){
+      sActive = (currentScreenId === screenId && st.mode === 'group' && st.groups.length) ? st.groups : null;
+      if(onChange) onChange();
+    }
+    function make(){
+      const pres = sPresent();
+      if(pres.length < 2){ list.innerHTML = '<p class="hint">Gruplara bölmek için en az 2 öğrenci gelmiş olmalı.</p>'; st.groups = []; apply(); return; }
+      const n = Math.max(2, Math.min(parseInt(nIn.value, 10) || 3, pres.length, 10));
+      nIn.value = n; st.n = n;
+      const ids = shuffle(pres.map(s=>s.id));
+      const gs = Array.from({length:n}, (_,i)=>({ id:-(i + 1), name:'Grup '+(i + 1), members:[] }));
+      ids.forEach((id, k)=>{ gs[k % n].members.push(id); });
+      st.groups = gs;
+      list.innerHTML = gs.map(g=>'<div class="group-card"><strong>'+esc(g.name)+'</strong> <span class="group-members">('+g.members.length+' öğrenci)</span><div class="group-members">'+esc(g.members.map(id=>{ const s = findStudentById(id); return s ? s.name : '?'; }).join(', '))+'</div></div>').join('');
+      apply();
+    }
+    box.addEventListener('click', e=>{
+      const m = e.target.closest('.count-opt');
+      if(m){
+        st.mode = m.dataset.m;
+        box.querySelectorAll('.count-opt').forEach(x=>x.classList.toggle('active', x === m));
+        gbox.style.display = st.mode === 'group' ? 'block' : 'none';
+        if(st.mode === 'group' && !st.groups.length) make(); else apply();
+        return;
+      }
+      if(e.target.closest('.sgm-make')) make();
+    });
+  }
+  sModeBox('sKart', '#skCfg .game-desc');
+  sModeBox('sSira', '#ssCfg .game-desc');
+  sModeBox('sCark', '#screen-sCark .game-desc', ()=>{ document.getElementById('ckName').textContent = '🎡 Çevir!'; document.getElementById('ckTask').textContent = ''; document.getElementById('ckPtsRow').style.display = 'none'; });
+  sModeBox('sBalon', '#screen-sBalon .game-desc', ()=>{ balNew(); });
 
   /* ---------------- Initial render ---------------- */
   renderStudentList();
