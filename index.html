@@ -259,6 +259,14 @@
   .bal-key{ font-size:16px; padding:8px 12px; min-width:40px; }
   .bal-key.ok{ background:var(--grass); color:#fff; box-shadow:none; pointer-events:none; }
   .bal-key.no{ background:var(--coral); color:#fff; box-shadow:none; pointer-events:none; opacity:.6; }
+  .bil-q{ font-weight:700; font-size:clamp(15px,2.6vw,19px); line-height:1.6; }
+  .bil-q svg{ display:block; margin:8px auto 0; height:auto; }
+  .bil-opts{ display:flex; flex-wrap:wrap; gap:12px; justify-content:center; margin-top:14px; }
+  .bil-opt{ border:3px solid var(--line); background:var(--paper-2); border-radius:14px; padding:8px 10px; cursor:pointer; font-family:inherit; color:var(--ink); display:flex; flex-direction:column; align-items:center; gap:6px; min-width:88px; }
+  .bil-opt:active{ transform:scale(0.96); }
+  .bil-opt .lt{ font-family:'Baloo 2',sans-serif; font-weight:800; background:var(--sun); color:#2E2A25; border-radius:999px; width:26px; height:26px; line-height:26px; font-size:14px; }
+  .bil-opt.ok{ border-color:var(--grass-dark); box-shadow:0 0 0 4px var(--grass); }
+  .bil-opt.no{ border-color:var(--coral-dark); box-shadow:0 0 0 4px var(--coral); }
   .absent-sum{ cursor:pointer; font-family:'Baloo 2',sans-serif; font-size:17px; font-weight:800; }
   .absent-count{ font-family:'Nunito',sans-serif; font-size:13px; font-weight:700; color:var(--ink-soft); }
   .abs-tile{ font-size:14px; padding:8px 14px; }
@@ -399,6 +407,12 @@
         <h3>İngilizce</h3>
         <p>Kelime kartları, dinleyip seçme, resim-kelime eşleştirme ve harf sıralama.</p>
         <span class="tag" style="background:var(--coral-dark)">5 oyun</span>
+      </button>
+      <button class="game-card" data-target="evBilsem">
+        <span class="emoji">🏅</span>
+        <h3>Bilsem Etkinlikleri</h3>
+        <p>BİLSEM tarzı şekil, sayı ve mantık soruları. Kolay ve Zor seviye, 10 soruluk deneme.</p>
+        <span class="tag" style="background:var(--grape-dark)">12 etkinlik</span>
       </button>
     </div>
   </section>
@@ -1792,6 +1806,180 @@
     </div>
   </section>
 
+  <section class="screen" id="screen-evBilsem">
+    <h2 class="game-title">🏅 Bilsem Etkinlikleri</h2>
+    <p class="game-desc">BİLSEM sınavında 2. ve 3. sınıfların karşısına çıkabilecek türde sorular. Her soru yeni üretilir, bitmez. Kolay ya da Zor seç. Sonda 10 soruluk deneme de var.</p>
+    <div class="card-grid">
+      <button class="game-card" data-target="evBilMatris"><span class="emoji">🔲</span><h3>Matris Tamamlama</h3><p>3×3 şekil tablosundaki kuralı bul, boş kutuyu tamamla.</p><span class="tag" style="background:var(--grape-dark)">Bilsem</span></button>
+      <button class="game-card" data-target="evBilSeri"><span class="emoji">➡️</span><h3>Şekil Serisi</h3><p>Şekillerin nasıl değiştiğini bul, sıradaki şekli seç.</p><span class="tag" style="background:var(--grape-dark)">Bilsem</span></button>
+      <button class="game-card" data-target="evBilAnaloji"><span class="emoji">🔀</span><h3>Şekil Analojisi</h3><p>İlk çiftteki ilişkiyi bul, üçüncü şekle uygula.</p><span class="tag" style="background:var(--grape-dark)">Bilsem</span></button>
+      <button class="game-card" data-target="evBilFarkli"><span class="emoji">🔍</span><h3>Farklı Olanı Bul</h3><p>Beş şeklin ortak özelliğini bul, farklı olanı seç.</p><span class="tag" style="background:var(--grape-dark)">Bilsem</span></button>
+      <button class="game-card" data-target="evBilAyna"><span class="emoji">🔄</span><h3>Ayna ve Dönme</h3><p>Şeklin aynadaki görüntüsünü ya da döndürülmüş halini bul.</p><span class="tag" style="background:var(--grape-dark)">Bilsem</span></button>
+      <button class="game-card" data-target="evBilKup"><span class="emoji">🧊</span><h3>Küp Dünyası</h3><p>Küpleri say, görünmeyen küpleri bul.</p><span class="tag" style="background:var(--grape-dark)">Bilsem</span></button>
+      <button class="game-card" data-target="evBilBocek"><span class="emoji">🐞</span><h3>Uğur Böceği Yolu</h3><p>Yönergeleri sırayla uygula, böceğin durduğu kareyi bul.</p><span class="tag" style="background:var(--grape-dark)">Bilsem</span></button>
+      <button class="game-card" data-target="evBilGolge"><span class="emoji">🌓</span><h3>Gölgesini Bul</h3><p>Şeklin gölgesini doğru seç.</p><span class="tag" style="background:var(--grape-dark)">Bilsem</span></button>
+      <button class="game-card" data-target="evBilSayi"><span class="emoji">🔢</span><h3>Sayı Örüntüsü</h3><p>Zor sayı örüntülerinde sıradaki sayıyı bul.</p><span class="tag" style="background:var(--grape-dark)">Bilsem</span></button>
+      <button class="game-card" data-target="evBilSembol"><span class="emoji">⚖️</span><h3>Sembol Dengesi</h3><p>Sembollerin değerlerini bul, işlemi çöz.</p><span class="tag" style="background:var(--grape-dark)">Bilsem</span></button>
+      <button class="game-card" data-target="evBilKelime"><span class="emoji">📝</span><h3>Kelime Mantığı</h3><p>Sözcükler arasındaki ilişkiyi bul ya da farklı olanı seç.</p><span class="tag" style="background:var(--grape-dark)">Bilsem</span></button>
+      <button class="game-card" data-target="evBilDeneme"><span class="emoji">📋</span><h3>Bilsem Denemesi</h3><p>Karışık 10 soruluk mini deneme. Her soru 10 puan.</p><span class="tag" style="background:var(--grape-dark)">Bilsem</span></button>
+    </div>
+  </section>
+  <section class="screen" id="screen-evBilMatris">
+    <h2 class="game-title">🔲 Matris Tamamlama</h2>
+    <p class="game-desc">3×3 şekil tablosundaki kuralı bul, boş kutuyu tamamla.</p>
+    <div class="panel" style="text-align:center;">
+      <div class="count-options" id="evBilMatrisLv" style="justify-content:center;"><button type="button" class="count-opt diff-opt active" data-lv="kolay">Kolay</button><button type="button" class="count-opt diff-opt" data-lv="zor">Zor</button></div>
+      <div class="timer-count"><div class="stat"><div class="num" id="evBilMatrisScore">0</div><div class="lbl">DOĞRU</div></div></div>
+      
+      <div class="problem-box"><div class="bil-q" id="evBilMatrisQ"></div></div>
+      <div class="bil-opts" id="evBilMatrisOpts"></div>
+      <div class="flash-msg" id="evBilMatrisFlash"></div>
+      <div class="row" style="justify-content:center; margin-top:14px;"><button class="btn ghost" id="evBilMatrisNew">Yeni Soru</button></div>
+    </div>
+  </section>
+  <section class="screen" id="screen-evBilSeri">
+    <h2 class="game-title">➡️ Şekil Serisi</h2>
+    <p class="game-desc">Şekillerin nasıl değiştiğini bul, sıradaki şekli seç.</p>
+    <div class="panel" style="text-align:center;">
+      <div class="count-options" id="evBilSeriLv" style="justify-content:center;"><button type="button" class="count-opt diff-opt active" data-lv="kolay">Kolay</button><button type="button" class="count-opt diff-opt" data-lv="zor">Zor</button></div>
+      <div class="timer-count"><div class="stat"><div class="num" id="evBilSeriScore">0</div><div class="lbl">DOĞRU</div></div></div>
+      
+      <div class="problem-box"><div class="bil-q" id="evBilSeriQ"></div></div>
+      <div class="bil-opts" id="evBilSeriOpts"></div>
+      <div class="flash-msg" id="evBilSeriFlash"></div>
+      <div class="row" style="justify-content:center; margin-top:14px;"><button class="btn ghost" id="evBilSeriNew">Yeni Soru</button></div>
+    </div>
+  </section>
+  <section class="screen" id="screen-evBilAnaloji">
+    <h2 class="game-title">🔀 Şekil Analojisi</h2>
+    <p class="game-desc">İlk çiftteki ilişkiyi bul, üçüncü şekle uygula.</p>
+    <div class="panel" style="text-align:center;">
+      <div class="count-options" id="evBilAnalojiLv" style="justify-content:center;"><button type="button" class="count-opt diff-opt active" data-lv="kolay">Kolay</button><button type="button" class="count-opt diff-opt" data-lv="zor">Zor</button></div>
+      <div class="timer-count"><div class="stat"><div class="num" id="evBilAnalojiScore">0</div><div class="lbl">DOĞRU</div></div></div>
+      
+      <div class="problem-box"><div class="bil-q" id="evBilAnalojiQ"></div></div>
+      <div class="bil-opts" id="evBilAnalojiOpts"></div>
+      <div class="flash-msg" id="evBilAnalojiFlash"></div>
+      <div class="row" style="justify-content:center; margin-top:14px;"><button class="btn ghost" id="evBilAnalojiNew">Yeni Soru</button></div>
+    </div>
+  </section>
+  <section class="screen" id="screen-evBilFarkli">
+    <h2 class="game-title">🔍 Farklı Olanı Bul</h2>
+    <p class="game-desc">Beş şeklin ortak özelliğini bul, farklı olanı seç.</p>
+    <div class="panel" style="text-align:center;">
+      <div class="count-options" id="evBilFarkliLv" style="justify-content:center;"><button type="button" class="count-opt diff-opt active" data-lv="kolay">Kolay</button><button type="button" class="count-opt diff-opt" data-lv="zor">Zor</button></div>
+      <div class="timer-count"><div class="stat"><div class="num" id="evBilFarkliScore">0</div><div class="lbl">DOĞRU</div></div></div>
+      
+      <div class="problem-box"><div class="bil-q" id="evBilFarkliQ"></div></div>
+      <div class="bil-opts" id="evBilFarkliOpts"></div>
+      <div class="flash-msg" id="evBilFarkliFlash"></div>
+      <div class="row" style="justify-content:center; margin-top:14px;"><button class="btn ghost" id="evBilFarkliNew">Yeni Soru</button></div>
+    </div>
+  </section>
+  <section class="screen" id="screen-evBilAyna">
+    <h2 class="game-title">🔄 Ayna ve Dönme</h2>
+    <p class="game-desc">Şeklin aynadaki görüntüsünü ya da döndürülmüş halini bul.</p>
+    <div class="panel" style="text-align:center;">
+      <div class="count-options" id="evBilAynaLv" style="justify-content:center;"><button type="button" class="count-opt diff-opt active" data-lv="kolay">Kolay</button><button type="button" class="count-opt diff-opt" data-lv="zor">Zor</button></div>
+      <div class="timer-count"><div class="stat"><div class="num" id="evBilAynaScore">0</div><div class="lbl">DOĞRU</div></div></div>
+      
+      <div class="problem-box"><div class="bil-q" id="evBilAynaQ"></div></div>
+      <div class="bil-opts" id="evBilAynaOpts"></div>
+      <div class="flash-msg" id="evBilAynaFlash"></div>
+      <div class="row" style="justify-content:center; margin-top:14px;"><button class="btn ghost" id="evBilAynaNew">Yeni Soru</button></div>
+    </div>
+  </section>
+  <section class="screen" id="screen-evBilKup">
+    <h2 class="game-title">🧊 Küp Dünyası</h2>
+    <p class="game-desc">Küpleri say, görünmeyen küpleri bul.</p>
+    <div class="panel" style="text-align:center;">
+      <div class="count-options" id="evBilKupLv" style="justify-content:center;"><button type="button" class="count-opt diff-opt active" data-lv="kolay">Kolay</button><button type="button" class="count-opt diff-opt" data-lv="zor">Zor</button></div>
+      <div class="timer-count"><div class="stat"><div class="num" id="evBilKupScore">0</div><div class="lbl">DOĞRU</div></div></div>
+      
+      <div class="problem-box"><div class="bil-q" id="evBilKupQ"></div></div>
+      <div class="bil-opts" id="evBilKupOpts"></div>
+      <div class="flash-msg" id="evBilKupFlash"></div>
+      <div class="row" style="justify-content:center; margin-top:14px;"><button class="btn ghost" id="evBilKupNew">Yeni Soru</button></div>
+    </div>
+  </section>
+  <section class="screen" id="screen-evBilBocek">
+    <h2 class="game-title">🐞 Uğur Böceği Yolu</h2>
+    <p class="game-desc">Yönergeleri sırayla uygula, böceğin durduğu kareyi bul.</p>
+    <div class="panel" style="text-align:center;">
+      <div class="count-options" id="evBilBocekLv" style="justify-content:center;"><button type="button" class="count-opt diff-opt active" data-lv="kolay">Kolay</button><button type="button" class="count-opt diff-opt" data-lv="zor">Zor</button></div>
+      <div class="timer-count"><div class="stat"><div class="num" id="evBilBocekScore">0</div><div class="lbl">DOĞRU</div></div></div>
+      
+      <div class="problem-box"><div class="bil-q" id="evBilBocekQ"></div></div>
+      <div class="bil-opts" id="evBilBocekOpts"></div>
+      <div class="flash-msg" id="evBilBocekFlash"></div>
+      <div class="row" style="justify-content:center; margin-top:14px;"><button class="btn ghost" id="evBilBocekNew">Yeni Soru</button></div>
+    </div>
+  </section>
+  <section class="screen" id="screen-evBilGolge">
+    <h2 class="game-title">🌓 Gölgesini Bul</h2>
+    <p class="game-desc">Şeklin gölgesini doğru seç.</p>
+    <div class="panel" style="text-align:center;">
+      <div class="count-options" id="evBilGolgeLv" style="justify-content:center;"><button type="button" class="count-opt diff-opt active" data-lv="kolay">Kolay</button><button type="button" class="count-opt diff-opt" data-lv="zor">Zor</button></div>
+      <div class="timer-count"><div class="stat"><div class="num" id="evBilGolgeScore">0</div><div class="lbl">DOĞRU</div></div></div>
+      
+      <div class="problem-box"><div class="bil-q" id="evBilGolgeQ"></div></div>
+      <div class="bil-opts" id="evBilGolgeOpts"></div>
+      <div class="flash-msg" id="evBilGolgeFlash"></div>
+      <div class="row" style="justify-content:center; margin-top:14px;"><button class="btn ghost" id="evBilGolgeNew">Yeni Soru</button></div>
+    </div>
+  </section>
+  <section class="screen" id="screen-evBilSayi">
+    <h2 class="game-title">🔢 Sayı Örüntüsü</h2>
+    <p class="game-desc">Zor sayı örüntülerinde sıradaki sayıyı bul.</p>
+    <div class="panel" style="text-align:center;">
+      <div class="count-options" id="evBilSayiLv" style="justify-content:center;"><button type="button" class="count-opt diff-opt active" data-lv="kolay">Kolay</button><button type="button" class="count-opt diff-opt" data-lv="zor">Zor</button></div>
+      <div class="timer-count"><div class="stat"><div class="num" id="evBilSayiScore">0</div><div class="lbl">DOĞRU</div></div></div>
+      
+      <div class="problem-box"><div class="bil-q" id="evBilSayiQ"></div></div>
+      <div class="bil-opts" id="evBilSayiOpts"></div>
+      <div class="flash-msg" id="evBilSayiFlash"></div>
+      <div class="row" style="justify-content:center; margin-top:14px;"><button class="btn ghost" id="evBilSayiNew">Yeni Soru</button></div>
+    </div>
+  </section>
+  <section class="screen" id="screen-evBilSembol">
+    <h2 class="game-title">⚖️ Sembol Dengesi</h2>
+    <p class="game-desc">Sembollerin değerlerini bul, işlemi çöz.</p>
+    <div class="panel" style="text-align:center;">
+      <div class="count-options" id="evBilSembolLv" style="justify-content:center;"><button type="button" class="count-opt diff-opt active" data-lv="kolay">Kolay</button><button type="button" class="count-opt diff-opt" data-lv="zor">Zor</button></div>
+      <div class="timer-count"><div class="stat"><div class="num" id="evBilSembolScore">0</div><div class="lbl">DOĞRU</div></div></div>
+      
+      <div class="problem-box"><div class="bil-q" id="evBilSembolQ"></div></div>
+      <div class="bil-opts" id="evBilSembolOpts"></div>
+      <div class="flash-msg" id="evBilSembolFlash"></div>
+      <div class="row" style="justify-content:center; margin-top:14px;"><button class="btn ghost" id="evBilSembolNew">Yeni Soru</button></div>
+    </div>
+  </section>
+  <section class="screen" id="screen-evBilKelime">
+    <h2 class="game-title">📝 Kelime Mantığı</h2>
+    <p class="game-desc">Sözcükler arasındaki ilişkiyi bul ya da farklı olanı seç.</p>
+    <div class="panel" style="text-align:center;">
+      <div class="count-options" id="evBilKelimeLv" style="justify-content:center;"><button type="button" class="count-opt diff-opt active" data-lv="kolay">Kolay</button><button type="button" class="count-opt diff-opt" data-lv="zor">Zor</button></div>
+      <div class="timer-count"><div class="stat"><div class="num" id="evBilKelimeScore">0</div><div class="lbl">DOĞRU</div></div></div>
+      
+      <div class="problem-box"><div class="bil-q" id="evBilKelimeQ"></div></div>
+      <div class="bil-opts" id="evBilKelimeOpts"></div>
+      <div class="flash-msg" id="evBilKelimeFlash"></div>
+      <div class="row" style="justify-content:center; margin-top:14px;"><button class="btn ghost" id="evBilKelimeNew">Yeni Soru</button></div>
+    </div>
+  </section>
+  <section class="screen" id="screen-evBilDeneme">
+    <h2 class="game-title">📋 Bilsem Denemesi</h2>
+    <p class="game-desc">Karışık 10 soruluk mini deneme. Her soru 10 puan.</p>
+    <div class="panel" style="text-align:center;">
+      <div class="count-options" id="evBilDenemeLv" style="justify-content:center;"><button type="button" class="count-opt diff-opt active" data-lv="kolay">Kolay</button><button type="button" class="count-opt diff-opt" data-lv="zor">Zor</button></div>
+      <div class="timer-count"><div class="stat"><div class="num" id="evBilDenemeScore">0</div><div class="lbl">DOĞRU</div></div></div>
+      <div class="kategori-top" style="margin:6px 0;"><span class="kategori-label" id="evBilDenemeProg" style="font-size:15px; padding:6px 16px;"></span></div>
+      <div class="problem-box"><div class="bil-q" id="evBilDenemeQ"></div></div>
+      <div class="bil-opts" id="evBilDenemeOpts"></div>
+      <div class="flash-msg" id="evBilDenemeFlash"></div>
+      <div class="row" style="justify-content:center; margin-top:14px;"><button class="btn ghost" id="evBilDenemeNew">Yeni Soru</button></div>
+    </div>
+  </section>
   <section class="screen" id="screen-kura">
     <h2 class="game-title">🎲 Kura</h2>
     <p class="game-desc">Düğmeye bas, sunum yapacak öğrenci seçilsin. Seçilen öğrenci tekrar çıkmaz. Gelmeyenler kuraya girmez.</p>
@@ -2149,7 +2337,7 @@ function restoreDirty(b){
   const backBtn = document.getElementById('backBtn');
   const headerTitle = document.getElementById('gameHeaderTitle');
   const titles = {
-    kura:'🎲 Kura', evIngilizce:'🇬🇧 İngilizce', evIngKart:'🃏 Kelime Kartları', evIngDinle:'🎧 Dinle ve Seç', evIngEsles:'🖼️ Resim ve Kelime', evIngHarf:'🔤 Harfleri Sırala', sBalon:'🎈 Balon Patlat', sinif:'🏫 Sınıf Etkinlikleri', ev:'🏠 Ev Etkinlikleri',
+    kura:'🎲 Kura', evBilsem:'🏅 Bilsem Etkinlikleri', evBilMatris:'🔲 Matris Tamamlama', evBilSeri:'➡️ Şekil Serisi', evBilAnaloji:'🔀 Şekil Analojisi', evBilFarkli:'🔍 Farklı Olanı Bul', evBilAyna:'🔄 Ayna ve Dönme', evBilKup:'🧊 Küp Dünyası', evBilBocek:'🐞 Uğur Böceği Yolu', evBilGolge:'🌓 Gölgesini Bul', evBilSayi:'🔢 Sayı Örüntüsü', evBilSembol:'⚖️ Sembol Dengesi', evBilKelime:'📝 Kelime Mantığı', evBilDeneme:'📋 Bilsem Denemesi',  evIngilizce:'🇬🇧 İngilizce', evIngKart:'🃏 Kelime Kartları', evIngDinle:'🎧 Dinle ve Seç', evIngEsles:'🖼️ Resim ve Kelime', evIngHarf:'🔤 Harfleri Sırala', sBalon:'🎈 Balon Patlat', sinif:'🏫 Sınıf Etkinlikleri', ev:'🏠 Ev Etkinlikleri',
     evMatematik:'🔢 Matematik', evTurkce:'📖 Türkçe', evMantik:'🧠 Mantık',
     evSayi:'⚡ Sayı Şimşeği (Ev)', ev24:"🎯 24'e Ulaş", evOruntu:'🧩 Sayı Örüntüsü Avcısı',
     evYuksekAlcak:'🔼 Yüksek mi Alçak mı', evSaatPara:'🕒 Saat ve Para Problemleri',
@@ -2163,7 +2351,7 @@ function restoreDirty(b){
     sayi:'🔢 Sayı Şimşeği', bireysel:'🏫 Sınıf Yarışmaları', sKart:'🟥 Kart Yarışması', sSira:'🎯 Herkese Sıra', sCark:'🎡 Çark ve Zamanlayıcı'
   };
   const PARENT = {
-    kura:'home', evIngilizce:'ev', evIngKart:'evIngilizce', evIngDinle:'evIngilizce', evIngEsles:'evIngilizce', evIngHarf:'evIngilizce', sBalon:'bireysel', sinif:'home', ev:'home',
+    kura:'home', evBilsem:'ev', evBilMatris:'evBilsem', evBilSeri:'evBilsem', evBilAnaloji:'evBilsem', evBilFarkli:'evBilsem', evBilAyna:'evBilsem', evBilKup:'evBilsem', evBilBocek:'evBilsem', evBilGolge:'evBilsem', evBilSayi:'evBilsem', evBilSembol:'evBilsem', evBilKelime:'evBilsem', evBilDeneme:'evBilsem',  evIngilizce:'ev', evIngKart:'evIngilizce', evIngDinle:'evIngilizce', evIngEsles:'evIngilizce', evIngHarf:'evIngilizce', sBalon:'bireysel', sinif:'home', ev:'home',
     evMatematik:'ev', evTurkce:'ev', evMantik:'ev',
     evSayi:'evMatematik', ev24:'evMatematik', evOruntu:'evMatematik',
     evYuksekAlcak:'evMatematik', evSaatPara:'evMatematik',
@@ -2346,6 +2534,7 @@ function restoreDirty(b){
   const EV_GAME_LABELS = {
     sayiEv:'Sayı Şimşeği (Ev)', oruntu:'Sayı Örüntüsü Avcısı', yuksekAlcak:'Yüksek mi Alçak mı',
     saatPara:'Saat ve Para Problemleri', zincirTC:"24'e Ulaş (Toplama-Çıkarma)", zincirTCC:"24'e Ulaş (Toplama-Çıkarma-Çarpma)",
+    bilMatris:'Matris Tamamlama (Bilsem)', bilSeri:'Şekil Serisi (Bilsem)', bilAnaloji:'Şekil Analojisi (Bilsem)', bilFarkli:'Farklı Olanı Bul (Bilsem)', bilAyna:'Ayna ve Dönme (Bilsem)', bilKup:'Küp Dünyası (Bilsem)', bilBocek:'Uğur Böceği Yolu (Bilsem)', bilGolge:'Gölgesini Bul (Bilsem)', bilSayi:'Sayı Örüntüsü (Bilsem)', bilSembol:'Sembol Dengesi (Bilsem)', bilKelime:'Kelime Mantığı (Bilsem)', bilDeneme:'Bilsem Denemesi (Bilsem)', 
     ingDinle:'Dinle ve Seç (İngilizce)', ingEsles:'Resim ve Kelime (İngilizce)', ingHarf:'Harfleri Sırala (İngilizce)',
     anagram:'Anagram', esZit:'Eş - Zıt Anlam', cumle:'Cümle Tamamlama', hece:'Hecelere Ayırma', noktalama:'Noktalama',
     sekilOruntu:'Şekil Örüntüsü', siralama:'Sıralama Bulmacası', mantikZincir:'Mantık Zincirleri', dedektif:'Sayı Dedektifi', metin:'Kısa Metin, 3 Soru', robot:'Robot Labirenti', kural:'Gizli Kural Makinesi', sehir:'Şehir Kurucu', kopru:'Mühendis Köprüsü', batar:'Batar mı Yüzer mi?', golge:'Gölge Avcısı', piramit:'Sayı Piramidi', denge:'Denge Terazisi', kod:'Kod Çözücü', algo:'Algoritma Aşçısı', grafik:'Grafik Kaşifi', hikaye:'Hikâye Mimarı', kacis:'Kaçış Odası', piksel:'Piksel Ressamı'
@@ -2398,6 +2587,18 @@ function restoreDirty(b){
     ['piramit','correct','🔺 Sayı Piramidi','doğru cevap'],
     ['denge','correct','⚖️ Denge Terazisi','doğru cevap'],
     ['kod','solved','🔐 Kod Çözücü','kez kodu çözdü'],
+    ['bilMatris','correct','🔲 Matris Tamamlama (Bilsem)','doğru cevap'],
+    ['bilSeri','correct','➡️ Şekil Serisi (Bilsem)','doğru cevap'],
+    ['bilAnaloji','correct','🔀 Şekil Analojisi (Bilsem)','doğru cevap'],
+    ['bilFarkli','correct','🔍 Farklı Olanı Bul (Bilsem)','doğru cevap'],
+    ['bilAyna','correct','🔄 Ayna ve Dönme (Bilsem)','doğru cevap'],
+    ['bilKup','correct','🧊 Küp Dünyası (Bilsem)','doğru cevap'],
+    ['bilBocek','correct','🐞 Uğur Böceği Yolu (Bilsem)','doğru cevap'],
+    ['bilGolge','correct','🌓 Gölgesini Bul (Bilsem)','doğru cevap'],
+    ['bilSayi','correct','🔢 Sayı Örüntüsü (Bilsem)','doğru cevap'],
+    ['bilSembol','correct','⚖️ Sembol Dengesi (Bilsem)','doğru cevap'],
+    ['bilKelime','correct','📝 Kelime Mantığı (Bilsem)','doğru cevap'],
+    ['bilDeneme','correct','📋 Bilsem Denemesi (Bilsem)','doğru cevap'],
     ['ingDinle','correct','🎧 Dinle ve Seç (İngilizce)','doğru cevap'],
     ['ingEsles','correct','🖼️ Resim ve Kelime (İngilizce)','doğru cevap'],
     ['ingHarf','correct','🔤 Harfleri Sırala (İngilizce)','doğru cevap'],
@@ -4965,7 +5166,7 @@ function restoreDirty(b){
     pyInput.placeholder = bl.length > 1 ? '❓1 kaç?' : '❓ kaç?';
   }
   /* ---- 📓 Hata Defteri ---- */
-  const EV_SCREEN_KEY = {evIngDinle:'ingDinle', evIngEsles:'ingEsles', evIngHarf:'ingHarf', evSayi:'sayiEv', evOruntu:'oruntu', evYuksekAlcak:'yuksekAlcak', evSaatPara:'saatPara', evAnagram:'anagram', evEsZit:'esZit', evCumle:'cumle', evHece:'hece', evNoktalama:'noktalama', evSekilOruntu:'sekilOruntu', evSiralama:'siralama', evZincir:'mantikZincir', evDedektif:'dedektif', evMetin:'metin', evKural:'kural', evGolge:'golge', evPiramit:'piramit', evDenge:'denge', evAlgo:'algo', evGrafik:'grafik', evHikaye:'hikaye', evKacis:'kacis', evPiksel:'piksel'};
+  const EV_SCREEN_KEY = {evBilMatris:'bilMatris', evBilSeri:'bilSeri', evBilAnaloji:'bilAnaloji', evBilFarkli:'bilFarkli', evBilAyna:'bilAyna', evBilKup:'bilKup', evBilBocek:'bilBocek', evBilGolge:'bilGolge', evBilSayi:'bilSayi', evBilSembol:'bilSembol', evBilKelime:'bilKelime', evBilDeneme:'bilDeneme', evIngDinle:'ingDinle', evIngEsles:'ingEsles', evIngHarf:'ingHarf', evSayi:'sayiEv', evOruntu:'oruntu', evYuksekAlcak:'yuksekAlcak', evSaatPara:'saatPara', evAnagram:'anagram', evEsZit:'esZit', evCumle:'cumle', evHece:'hece', evNoktalama:'noktalama', evSekilOruntu:'sekilOruntu', evSiralama:'siralama', evZincir:'mantikZincir', evDedektif:'dedektif', evMetin:'metin', evKural:'kural', evGolge:'golge', evPiramit:'piramit', evDenge:'denge', evAlgo:'algo', evGrafik:'grafik', evHikaye:'hikaye', evKacis:'kacis', evPiksel:'piksel'};
   function evWrongLog(el){
     if(!/^ev/.test(currentScreenId) || currentEvStudentId == null) return;
     if(!/^Yanlış/.test((el.textContent || '').trim())) return;
@@ -6041,7 +6242,7 @@ function restoreDirty(b){
   }
 
   /* Kategori kartlarındaki "N oyun" etiketlerini otomatik güncelle */
-  ['evMatematik','evTurkce','evMantik','evStem','evIngilizce'].forEach(function(k){
+  ['evMatematik','evTurkce','evMantik','evStem','evIngilizce','evBilsem'].forEach(function(k){
     const n = document.querySelectorAll('#screen-'+k+' .game-card').length;
     const t = document.querySelector('#screen-ev .game-card[data-target="'+k+'"] .tag');
     if(t) t.textContent = n+' oyun';
@@ -6482,6 +6683,378 @@ function restoreDirty(b){
   sModeBox('sSira', '#ssCfg .game-desc');
   sModeBox('sCark', '#screen-sCark .game-desc', ()=>{ document.getElementById('ckName').textContent = '🎡 Çevir!'; document.getElementById('ckTask').textContent = ''; document.getElementById('ckPtsRow').style.display = 'none'; });
   sModeBox('sBalon', '#screen-sBalon .game-desc', ()=>{ balNew(); });
+
+
+  /* ================= BİLSEM ETKİNLİKLERİ (sınırsız soru üreticileri) ================= */
+  const rnd = randInt;
+  const pickOne = arr => arr[Math.floor(Math.random() * arr.length)];
+  const BIL_COL = ['#E14F3D','#2A82BD','#358F63','#E0A11E'];
+  function bilOne(sh, co, r, cx, cy){
+    const c = BIL_COL[co];
+    if(sh === 0) return '<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="'+c+'"/>';
+    if(sh === 1) return '<rect x="'+(cx-r)+'" y="'+(cy-r)+'" width="'+(2*r)+'" height="'+(2*r)+'" fill="'+c+'"/>';
+    if(sh === 2) return '<polygon points="'+cx+','+(cy-r)+' '+(cx+r)+','+(cy+r*0.8)+' '+(cx-r)+','+(cy+r*0.8)+'" fill="'+c+'"/>';
+    return '<polygon points="'+cx+','+(cy-r*1.2)+' '+(cx+r*1.2)+','+cy+' '+cx+','+(cy+r*1.2)+' '+(cx-r*1.2)+','+cy+'" fill="'+c+'"/>';
+  }
+  const BIL_POS = { 1:[[50,50]], 2:[[32,50],[68,50]], 3:[[50,30],[30,68],[70,68]], 4:[[32,32],[68,32],[32,68],[68,68]] };
+  function bilFig(a){
+    const n = a.n || 1, r = n > 1 ? 12 : [13,20,28][a.sz == null ? 1 : a.sz];
+    let s = '';
+    BIL_POS[n].forEach(p=>{ s += bilOne(a.sh, a.co, r, p[0], p[1]); });
+    return '<g transform="rotate('+((a.rot || 0) * 90)+' 50 50)">'+s+'</g>';
+  }
+  const BIL_BOX = '<rect x="2" y="2" width="96" height="96" rx="8" fill="none" stroke="#9A8F7C" stroke-width="2"/>';
+  function bilCell(a, px){ return '<svg viewBox="0 0 100 100" width="'+px+'" height="'+px+'">'+BIL_BOX+bilFig(a)+'</svg>'; }
+  function bilKey(a){
+    const n = a.n || 1, rot = (a.rot || 0) % 4;
+    const er = a.sh === 2 ? rot : (n === 3 ? rot : (n === 2 ? rot % 2 : 0));
+    return [a.sh, a.co, n === 1 ? (a.sz == null ? 1 : a.sz) : 1, er, n].join('-');
+  }
+  function bilAt(x, y, inner){ return '<g transform="translate('+x+' '+y+')">'+BIL_BOX+inner+'</g>'; }
+  function bilQMark(x, y){ return '<g transform="translate('+x+' '+y+')">'+BIL_BOX+'<text x="50" y="68" text-anchor="middle" font-size="56" font-weight="800" fill="#9A8F7C">?</text></g>'; }
+  /* doğru + çeldirici şekillerden seçenek listesi */
+  function bilFigOpts(correct, cands, px){
+    const seen = new Set([bilKey(correct)]), d = [];
+    shuffle(cands).forEach(c=>{ const k = bilKey(c); if(!seen.has(k) && d.length < 3){ seen.add(k); d.push(c); } });
+    return shuffle([{ a:correct, ok:true }, ...d.map(a=>({ a:a, ok:false }))]).map(o=>({ h:bilCell(o.a, px), ok:o.ok }));
+  }
+  function bilVariants(a, attrs){
+    const R = { sh:[0,1,2,3], co:[0,1,2], sz:[0,1,2], rot:[0,1,2,3], n:[1,2,3,4] };
+    const out = [];
+    attrs.forEach(k=>{ R[k].forEach(v=>{ if((a[k] == null ? (k === 'sz' ? 1 : (k === 'n' ? 1 : 0)) : a[k]) !== v){ const b = Object.assign({}, a); b[k] = v; out.push(b); } }); });
+    return out;
+  }
+
+  /* 1) Matris tamamlama */
+  function bilGenMatris(lv){
+    const pS = shuffle([0,1,2]), pC = shuffle([0,1,2]), pZ = shuffle([0,1,2]);
+    const f1 = (r,c)=>(r + c) % 3, f2 = (r,c)=>(r + 2 * c) % 3, swap = Math.random() < 0.5, byRow = Math.random() < 0.5;
+    const cell = (r,c)=>({ sh:pS[(swap ? f1 : f2)(r,c)], co:pC[(swap ? f2 : f1)(r,c)], sz: lv === 'zor' ? pZ[byRow ? r : c] : 1 });
+    let inner = '';
+    for(let r = 0; r < 3; r++) for(let c = 0; c < 3; c++){
+      inner += (r === 2 && c === 2) ? bilQMark(c*100, r*100) : bilAt(c*100, r*100, bilFig(cell(r,c)));
+    }
+    const ans = cell(2,2), attrs = lv === 'zor' ? ['sh','co','sz'] : ['sh','co'];
+    const cands = bilVariants(ans, attrs);
+    cands.push(Object.assign({}, ans, { sh:(ans.sh + 1) % 3, co:(ans.co + 1) % 3 }));
+    return { q:'Boş kutuya hangi şekil gelmelidir?<br><svg viewBox="0 0 300 300" style="width:100%; max-width:300px;">'+inner+'</svg>', opts: bilFigOpts(ans, cands, 84) };
+  }
+
+  /* 2) Şekil serisi */
+  function bilGenSeri(lv){
+    const use = shuffle(['co','rot','sz','n']).slice(0, lv === 'zor' ? 2 : 1);
+    const base = { sh: use.includes('rot') ? 2 : rnd(0,3), co:rnd(0,2), sz:1, rot:0, n:1 };
+    if(use.includes('n') && use.includes('sz')) use.splice(use.indexOf('sz'), 1, 'co');
+    const item = i=>{ const a = Object.assign({}, base); 
+      if(use.includes('co')) a.co = (base.co + i) % 3;
+      if(use.includes('rot')) a.rot = i % 4;
+      if(use.includes('sz')) a.sz = i % 3;
+      if(use.includes('n')) a.n = (i % 4) + 1;
+      return a; };
+    let inner = '';
+    for(let i = 0; i < 5; i++) inner += bilAt(i*100, 0, bilFig(item(i)));
+    inner += bilQMark(500, 0);
+    const ans = item(5);
+    return { q:'Dizide soru işareti yerine hangi şekil gelmelidir?<br><svg viewBox="0 0 600 100" style="width:100%; max-width:600px;">'+inner+'</svg>', opts: bilFigOpts(ans, bilVariants(ans, ['co','rot','sz','n'].concat(use.includes('rot') ? [] : ['sh'])), 84) };
+  }
+
+  /* 3) Şekil analojisi */
+  function bilApplyT(a, t){
+    const b = Object.assign({}, a);
+    if(t === 'co') b.co = (a.co + 1) % 3;
+    if(t === 'rot') b.rot = (a.rot + 1) % 4;
+    if(t === 'sz') b.sz = (a.sz + 1) % 3;
+    if(t === 'n') b.n = (a.n % 3) + 1;
+    if(t === 'sh') b.sh = (a.sh + 1) % 4;
+    return b;
+  }
+  function bilGenAnaloji(lv){
+    let ts;
+    do { ts = shuffle(['co','rot','sz','n','sh']).slice(0, lv === 'zor' ? 2 : 1); }
+    while((ts.includes('rot') && ts.includes('sh')) || (ts.includes('n') && ts.includes('sz')));
+    const mk = ()=>({ sh: ts.includes('rot') ? 2 : rnd(0,3), co:rnd(0,2), sz:rnd(0,2), rot:0, n: ts.includes('n') ? rnd(1,2) : 1 });
+    const A = mk(); let C; do { C = mk(); } while(bilKey(C) === bilKey(A));
+    const app = (a, list)=>list.reduce(bilApplyT, a);
+    const B = app(A, ts), D = app(C, ts);
+    const cands = [C, app(app(C, ts), ts), app(C, [ts[0], ts[0]]), app(C, shuffle(['co','sz','sh','n']).slice(0,1))];
+    if(ts.length > 1){ cands.push(app(C, [ts[0]])); cands.push(app(C, [ts[1]])); }
+    bilVariants(D, ['co','sz','sh','n','rot']).forEach(v=>cands.push(v));
+    const inner = bilAt(0,0,bilFig(A)) + '<text x="118" y="62" font-size="34" text-anchor="middle" fill="#9A8F7C">→</text>' + bilAt(135,0,bilFig(B)) +
+      '<text x="265" y="62" font-size="30" text-anchor="middle" fill="#9A8F7C">::</text>' + bilAt(295,0,bilFig(C)) +
+      '<text x="413" y="62" font-size="34" text-anchor="middle" fill="#9A8F7C">→</text>' + bilQMark(430,0);
+    return { q:'İlk iki şekil arasındaki ilişki, üçüncü şekille hangisi arasında vardır?<br><svg viewBox="0 0 530 100" style="width:100%; max-width:530px;">'+inner+'</svg>', opts: bilFigOpts(D, cands, 84) };
+  }
+
+  /* 4) Farklı olanı bul */
+  function bilGenFarkli(lv){
+    const V = { sh:[0,1,2,3], co:[0,1,2,3], sz:[0,1,2], n:[1,2,3] };
+    const R = pickOne(lv === 'zor' ? ['sz','n','sh','co'] : ['sh','co']);
+    const figs = Array.from({length:5}, ()=>({ sh:0, co:0, sz:1, rot:0, n:1 }));
+    const oi = rnd(0,4), vs = shuffle(V[R]);
+    Object.keys(V).forEach(k=>{
+      if(k === R){ figs.forEach((f,i)=>{ f[k] = i === oi ? vs[1] : vs[0]; }); return; }
+      if((R === 'sz' && (k === 'n' || k === 'sh')) || (R === 'n' && k === 'sz')) return;
+      const vv = shuffle(V[k]);
+      if(lv === 'zor' && Math.random() < 0.8){
+        const idx = shuffle([0,1,2,3,4]);
+        idx.forEach((fi, j)=>{ figs[fi][k] = j < 3 ? vv[0] : vv[1]; });
+      } else figs.forEach(f=>{ f[k] = vv[0]; });
+    });
+    return { q:'Beş şekilden dördü ortak bir özelliğe sahiptir. <b>Farklı olanı</b> bul.', opts: figs.map((f,i)=>({ h:bilCell(f, 84), ok:i === oi })) };
+  }
+
+  /* 5) Ayna ve dönme */
+  const BIL_T = {
+    yatay:m=>m.map(r=>[...r].reverse()),
+    dikey:m=>[...m].reverse().map(r=>[...r]),
+    cw:m=>m[0].map((_,c)=>m.map(r=>r[c]).reverse()),
+    ccw:m=>m[0].map((_,c)=>m.map(r=>r[r.length - 1 - c])),
+    yarim:m=>[...m].reverse().map(r=>[...r].reverse()),
+    ayni:m=>m.map(r=>[...r])
+  };
+  const BIL_TXT = {
+    yatay:'Şeklin <b>sağ yanına</b> bir ayna konulursa aynadaki görüntü hangisi olur?',
+    dikey:'Şeklin <b>alt kenarına</b> bir ayna konulursa aynadaki görüntü hangisi olur?',
+    cw:'Şekil <b>saat yönünde çeyrek tur</b> (90°) döndürülürse hangisi olur?',
+    ccw:'Şekil <b>saat yönünün tersine çeyrek tur</b> (90°) döndürülürse hangisi olur?',
+    yarim:'Şekil <b>yarım tur</b> (180°) döndürülürse hangisi olur?'
+  };
+  function bilGridSvg(m, px){
+    const n = m.length; let s = '';
+    for(let r = 0; r < n; r++) for(let c = 0; c < n; c++) s += '<rect x="'+(c*30+1)+'" y="'+(r*30+1)+'" width="28" height="28" fill="'+(m[r][c] ? '#2A82BD' : 'none')+'" stroke="#9A8F7C" stroke-width="1.5"/>';
+    return '<svg viewBox="0 0 '+(n*30+2)+' '+(n*30+2)+'" width="'+px+'" height="'+px+'">'+s+'</svg>';
+  }
+  function bilGenAyna(lv){
+    const n = lv === 'zor' ? 4 : 3, kinds = lv === 'zor' ? ['yatay','dikey','cw','ccw','yarim'] : ['yatay','dikey'];
+    let m, res, tries = 0;
+    do {
+      m = Array.from({length:n}, ()=>Array.from({length:n}, ()=>Math.random() < 0.45 ? 1 : 0));
+      res = Object.keys(BIL_T).map(k=>JSON.stringify(BIL_T[k](m)));
+      tries++;
+    } while(new Set(res).size < 6 && tries < 400);
+    const kind = pickOne(kinds), ans = BIL_T[kind](m);
+    const others = Object.keys(BIL_T).filter(k=>k !== kind).map(k=>BIL_T[k](m));
+    const d = shuffle(others).slice(0, 3);
+    const opts = shuffle([{ g:ans, ok:true }, ...d.map(g=>({ g:g, ok:false }))]).map(o=>({ h:bilGridSvg(o.g, 84), ok:o.ok }));
+    return { q:BIL_TXT[kind]+'<br>'+bilGridSvg(m, 120), opts:opts };
+  }
+
+  /* 6) Küp dünyası (izometrik) */
+  function bilCubesSvg(h){
+    const n = h.length, W = 22, VT = 11, HZ = 22; let hmax = 1;
+    h.forEach(r=>r.forEach(v=>{ if(v > hmax) hmax = v; }));
+    const ox = 130, oy = hmax * HZ + VT + 8, cubes = [];
+    for(let y = 0; y < n; y++) for(let x = 0; x < n; x++) for(let z = 0; z < h[y][x]; z++) cubes.push([x,y,z]);
+    cubes.sort((a,b)=>(a[0]+a[1]+a[2]) - (b[0]+b[1]+b[2]) || a[2] - b[2]);
+    let s = '';
+    cubes.forEach(c=>{
+      const X = ox + (c[0] - c[1]) * W, Y = oy + (c[0] + c[1]) * VT - c[2] * HZ, T = Y - HZ;
+      s += '<polygon points="'+X+','+(T - VT)+' '+(X+W)+','+T+' '+X+','+(T+VT)+' '+(X-W)+','+T+'" fill="#FFD772" stroke="#2E2A25" stroke-width="1.2"/>'+
+           '<polygon points="'+X+','+(T+VT)+' '+(X+W)+','+T+' '+(X+W)+','+Y+' '+X+','+(Y+VT)+'" fill="#D9A21E" stroke="#2E2A25" stroke-width="1.2"/>'+
+           '<polygon points="'+(X-W)+','+T+' '+X+','+(T+VT)+' '+X+','+(Y+VT)+' '+(X-W)+','+Y+'" fill="#B8860B" stroke="#2E2A25" stroke-width="1.2"/>';
+    });
+    return '<svg viewBox="0 0 260 '+(oy + 2 * (n - 1) * VT + VT + 10)+'" style="width:100%; max-width:260px;">'+s+'</svg>';
+  }
+  function bilGenKup(lv){
+    const n = lv === 'zor' ? 3 : 2, hm = 3;
+    let h, total, hidden, tries = 0;
+    do {
+      h = Array.from({length:n}, ()=>Array.from({length:n}, ()=>rnd(lv === 'zor' ? 0 : 1, hm)));
+      const has = (x,y,z)=> x >= 0 && y >= 0 && x < n && y < n && h[y][x] > z;
+      total = 0; let vis = 0;
+      for(let y = 0; y < n; y++) for(let x = 0; x < n; x++) for(let z = 0; z < h[y][x]; z++){
+        total++;
+        if(!has(x,y,z+1) || !has(x+1,y,z) || !has(x,y+1,z)) vis++;
+      }
+      hidden = total - vis; tries++;
+    } while((total < (lv === 'zor' ? 7 : 4) || (lv === 'zor' && hidden < 1)) && tries < 300);
+    const askHidden = lv === 'zor' && Math.random() < 0.5, ans = askHidden ? hidden : total;
+    const set = new Set([ans]); const cand = shuffle([ans+1, ans-1, ans+2, ans-2, ans+3]).filter(v=>v >= 0);
+    cand.forEach(v=>{ if(set.size < 4) set.add(v); });
+    const q = askHidden ? 'Küpler boşluk bırakmadan üst üste dizilmiştir. Şekilde <b>kaç küp görünmemektedir?</b>' : 'Küpler boşluk bırakmadan üst üste dizilmiştir. Şekilde <b>toplam kaç küp</b> vardır? (Görünmeyenleri de say.)';
+    const opts = shuffle([...set]).sort((a,b)=>a-b).map(v=>({ h:'<span style="font-size:26px; font-weight:800;">'+v+'</span>', ok:v === ans }));
+    return { q:q+'<br>'+bilCubesSvg(h), opts:opts };
+  }
+
+  /* 7) Uğur böceği yolu */
+  function bilGenBocek(lv){
+    const N = lv === 'zor' ? 5 : 4, moves = lv === 'zor' ? rnd(5,7) : rnd(3,4);
+    const D = { U:[0,-1,'⬆️'], D:[0,1,'⬇️'], L:[-1,0,'⬅️'], R:[1,0,'➡️'] };
+    let sx = rnd(0,N-1), sy = rnd(0,N-1), x = sx, y = sy; const toks = [];
+    for(let i = 0; i < moves; i++){
+      const opts = Object.keys(D).filter(k=>{ const nx = x + D[k][0], ny = y + D[k][1]; return nx >= 0 && ny >= 0 && nx < N && ny < N; });
+      const k = pickOne(opts); let step = 1;
+      if(lv === 'zor'){ while(step < 3 && Math.random() < 0.5){ const nx = x + D[k][0]*(step+1), ny = y + D[k][1]*(step+1); if(nx < 0 || ny < 0 || nx >= N || ny >= N) break; step++; } }
+      x += D[k][0] * step; y += D[k][1] * step; toks.push(D[k][2] + (step > 1 ? '×'+step : ''));
+    }
+    const lab = (cx,cy)=>'ABCDE'[cx] + (cy + 1);
+    let s = '';
+    for(let r = 0; r < N; r++) for(let c = 0; c < N; c++) s += '<rect x="'+(c*40+22)+'" y="'+(r*40+8)+'" width="40" height="40" fill="none" stroke="#9A8F7C" stroke-width="1.5"/>';
+    for(let c = 0; c < N; c++) s += '<text x="'+(c*40+42)+'" y="'+(N*40+28)+'" text-anchor="middle" font-size="14" font-weight="700" fill="#9A8F7C">'+'ABCDE'[c]+'</text>';
+    for(let r = 0; r < N; r++) s += '<text x="12" y="'+(r*40+34)+'" text-anchor="middle" font-size="14" font-weight="700" fill="#9A8F7C">'+(r+1)+'</text>';
+    s += '<text x="'+(sx*40+42)+'" y="'+(sy*40+37)+'" text-anchor="middle" font-size="26">🐞</text>';
+    const ans = lab(x,y), set = new Set([ans]);
+    shuffle([[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,-1],[2,0],[0,2],[-2,0],[0,-2]]).forEach(d=>{
+      const nx = x + d[0], ny = y + d[1];
+      if(set.size < 4 && nx >= 0 && ny >= 0 && nx < N && ny < N) set.add(lab(nx,ny));
+    });
+    const opts = shuffle([...set]).map(v=>({ h:'<span style="font-size:24px; font-weight:800;">'+v+'</span>', ok:v === ans }));
+    return { q:'Uğur böceği 🐞 başlangıç karesinden aşağıdaki hareketleri sırayla yapıyor. Hangi karede durur?<br><b style="font-size:22px;">'+toks.join(' &nbsp; ')+'</b><br><svg viewBox="0 0 '+(N*40+34)+' '+(N*40+40)+'" style="width:100%; max-width:'+(N*40+34)+'px;">'+s+'</svg>', opts:opts };
+  }
+
+  /* 8) Gölgesini bul */
+  const BIL_GOLGE = [['🐓','🦆','🦉','🐧','🦅','🦜'],['🐕','🐈','🐇','🐿️','🦔','🐘'],['🐟','🐬','🐢','🦀','🐙'],['🦋','🐝','🐞','🐌','🕷️'],['🚲','🚗','✈️','🚀','🚂','🚁']];
+  function bilGenGolge(lv){
+    let list;
+    if(lv === 'zor'){ list = shuffle(pickOne(BIL_GOLGE)).slice(0,4); }
+    else { list = shuffle(BIL_GOLGE).slice(0,4).map(g=>pickOne(g)); }
+    const t = list[0];
+    const opts = shuffle(list).map(e=>({ h:'<span style="display:inline-block; background:#FFF6E4; border-radius:10px; padding:2px 10px;"><span style="font-size:52px; filter:brightness(0); display:inline-block;">'+e+'</span></span>', ok:e === t }));
+    return { q:'Bu şeklin <b>gölgesi</b> hangisidir?<br><span style="font-size:76px;">'+t+'</span>', opts:opts };
+  }
+
+  /* 9) Sayı dizisi (zor örüntüler) */
+  function bilGenSayi(lv){
+    const T = [];
+    const easy = [
+      ()=>{ const s = rnd(2,20), d = rnd(2,9); for(let i = 0; i < 7; i++) T.push(s + d*i); },
+      ()=>{ const s = rnd(1,10), d = rnd(1,3); let v = s; for(let i = 0; i < 7; i++){ T.push(v); v += d + i; } },
+      ()=>{ const d = rnd(2,7), s = rnd(40,70); for(let i = 0; i < 7; i++) T.push(s - d*i); }
+    ];
+    const hard = [
+      ()=>{ const a = rnd(1,9), b = rnd(20,40), p = rnd(2,5), q = rnd(2,6); for(let i = 0; i < 7; i++) T.push(i % 2 === 0 ? a + p*(i/2) : b + q*((i-1)/2)); },
+      ()=>{ const s = rnd(1,3), r = rnd(2,3); for(let i = 0; i < 7; i++) T.push(s * Math.pow(r, i)); },
+      ()=>{ let a = rnd(1,4), b = rnd(1,5); T.push(a, b); for(let i = 2; i < 7; i++){ const c = T[i-1] + T[i-2]; T.push(c); } },
+      ()=>{ const k = rnd(1,4), c = rnd(0,5); for(let i = 0; i < 7; i++) T.push((k+i)*(k+i) + c); },
+      ()=>{ let v = rnd(1,3); const add = pickOne([1,-1]); for(let i = 0; i < 7; i++){ T.push(v); v = v*2 + add; } },
+      ()=>{ let v = rnd(1,5); const a = rnd(2,6); for(let i = 0; i < 7; i++){ T.push(v); v = i % 2 === 0 ? v + a : v * 2; } }
+    ];
+    pickOne(lv === 'zor' ? hard : easy)();
+    const ans = T[6], set = new Set([ans]);
+    shuffle([ans+1, ans-1, ans+2, ans-2, ans+10, ans-10, T[5]+(T[5]-T[4]), ans*2]).forEach(v=>{ if(set.size < 4 && v > 0) set.add(v); });
+    for(let d = 3; set.size < 4; d++){ set.add(ans + d); }
+    const opts = shuffle([...set]).map(v=>({ h:'<span style="font-size:26px; font-weight:800;">'+v+'</span>', ok:v === ans }));
+    return { q:'Sayı örüntüsünde <b>?</b> yerine hangi sayı gelmelidir?<br><b style="font-size:26px;">'+T.slice(0,6).join(', ')+', ?</b>', opts:opts };
+  }
+
+  /* 10) Sembol dengesi */
+  function bilGenSembol(lv){
+    const S = shuffle(['🍎','🍌','🍇','🍓','🍊','🍒']).slice(0, lv === 'zor' ? 3 : 2);
+    const v = S.map(()=>rnd(1, lv === 'zor' ? 9 : 7));
+    const line = (list, res)=>list.map(i=>S[i]).join(' + ')+' = '+res;
+    let eqs, ask, ans;
+    if(lv !== 'zor'){
+      eqs = [line([0,0,0], 3*v[0]), line([0,1], v[0]+v[1])];
+      ask = [1,1,0]; ans = 2*v[1] + v[0];
+    } else if(Math.random() < 0.5){
+      eqs = [line([0,1], v[0]+v[1]), line([1,2], v[1]+v[2]), line([0,2], v[0]+v[2])];
+      ask = [0,1,2]; ans = v[0] + v[1] + v[2];
+    } else {
+      eqs = [line([0,0,1], 2*v[0]+v[1]), line([0,1,1], v[0]+2*v[1]), line([2,2,1], 2*v[2]+v[1])];
+      ask = [0,1,2,2]; ans = v[0] + v[1] + 2*v[2];
+    }
+    const set = new Set([ans]);
+    shuffle([ans+1, ans-1, ans+2, ans-2, ans+3, ans-3]).forEach(x=>{ if(set.size < 4 && x > 0) set.add(x); });
+    const opts = shuffle([...set]).map(x=>({ h:'<span style="font-size:26px; font-weight:800;">'+x+'</span>', ok:x === ans }));
+    return { q:'Aynı sembol her yerde aynı sayıyı gösterir.<br><b style="font-size:24px; line-height:1.9;">'+eqs.join('<br>')+'<br>'+ask.map(i=>S[i]).join(' + ')+' = ?</b>', opts:opts };
+  }
+
+  /* 11) Kelime mantığı */
+  const BIL_REL = [
+    ['yaşadığı yer', [['balık','su'],['arı','kovan'],['kuş','yuva'],['tavuk','kümes'],['at','ahır']]],
+    ['yavrusu', [['inek','buzağı'],['koyun','kuzu'],['at','tay'],['tavuk','civciv'],['keçi','oğlak']]],
+    ['zıt anlam', [['sıcak','soğuk'],['uzun','kısa'],['gece','gündüz'],['ağır','hafif'],['açık','kapalı'],['dolu','boş'],['hızlı','yavaş']]],
+    ['işlevi', [['kalem','yazmak'],['makas','kesmek'],['bardak','içmek'],['kitap','okumak'],['fırça','boyamak'],['anahtar','açmak']]],
+    ['parçası', [['tekerlek','araba'],['yaprak','ağaç'],['sayfa','kitap'],['parmak','el'],['kanat','kuş']]],
+    ['grubu', [['elma','meyve'],['havuç','sebze'],['kedi','hayvan'],['gül','çiçek'],['gitar','müzik aleti'],['futbol','spor']]],
+    ['verdiği ürün', [['inek','süt'],['tavuk','yumurta'],['arı','bal'],['koyun','yün']]]
+  ];
+  const BIL_KAT = {
+    'meyve':['elma','armut','kiraz','üzüm','çilek','karpuz'], 'sebze':['havuç','ıspanak','kabak','lahana','soğan','marul'],
+    'kuş':['serçe','kartal','leylek','baykuş','güvercin','papağan'], 'balık':['somon','hamsi','levrek','sardalya','alabalık'],
+    'taşıt':['otobüs','tren','uçak','gemi','bisiklet','kamyon'], 'mobilya':['masa','sandalye','dolap','koltuk','yatak'],
+    'müzik aleti':['gitar','piyano','davul','keman','flüt','ney'], 'mevsim':['ilkbahar','yaz','sonbahar','kış'],
+    'renk':['kırmızı','mavi','yeşil','sarı','mor','turuncu'], 'okul eşyası':['kalem','silgi','cetvel','defter','makas'],
+    'giysi':['pantolon','kazak','çorap','ceket','etek','şapka'], 'deniz canlısı':['yunus','ahtapot','yengeç','denizyıldızı','midye']
+  };
+  function bilGenKelime(lv){
+    if(Math.random() < 0.5){
+      const rel = pickOne(BIL_REL), pr = shuffle(rel[1]).slice(0,2), A = pr[0], B = pr[1];
+      const pool = [];
+      BIL_REL.forEach(r=>{ if(r !== rel) r[1].forEach(p=>{ pool.push(p[0], p[1]); }); });
+      const bad = shuffle([...new Set(pool)].filter(w=>w !== B[1] && w !== A[1] && w !== A[0] && w !== B[0])).slice(0, 3);
+      const opts = shuffle([B[1], ...bad]).map(w=>({ h:'<span style="font-size:20px; font-weight:800;">'+esc(w)+'</span>', ok:w === B[1] }));
+      return { q:'Sözcükler arasındaki ilişkiyi bul:<br><b style="font-size:24px;">'+esc(A[0])+' : '+esc(A[1])+' &nbsp;::&nbsp; '+esc(B[0])+' : ?</b>', opts:opts };
+    }
+    const ks = shuffle(Object.keys(BIL_KAT)), main = ks[0], odd = ks[1];
+    const three = shuffle(BIL_KAT[main]).slice(0,3), o = pickOne(BIL_KAT[odd]), all = shuffle([...three, o]);
+    return { q:'Hangi sözcük diğerlerinden <b>farklı bir gruba</b> aittir?', opts: all.map(w=>({ h:'<span style="font-size:20px; font-weight:800;">'+esc(w)+'</span>', ok:w === o })) };
+  }
+
+  /* --------- Ortak oyun motoru --------- */
+  const BIL_GENS = { Matris:bilGenMatris, Seri:bilGenSeri, Analoji:bilGenAnaloji, Farkli:bilGenFarkli, Ayna:bilGenAyna, Kup:bilGenKup, Bocek:bilGenBocek, Golge:bilGenGolge, Sayi:bilGenSayi, Sembol:bilGenSembol, Kelime:bilGenKelime };
+  function bilEngine(id, key, genFn, exam){
+    const q = document.getElementById(id+'Q'), o = document.getElementById(id+'Opts'), f = document.getElementById(id+'Flash'), sc = document.getElementById(id+'Score');
+    const lvBox = document.getElementById(id+'Lv'), prog = document.getElementById(id+'Prog'), newBtn = document.getElementById(id+'New');
+    let lv = 'kolay', score = 0, cur = null, lock = false, n = 0;
+    function next(){
+      if(exam && n >= 10){ n = 0; score = 0; sc.textContent = '0'; }
+      cur = genFn(lv); lock = false; n++;
+      q.innerHTML = cur.q;
+      o.style.display = 'flex';
+      o.innerHTML = cur.opts.map((x,i)=>'<button type="button" class="bil-opt" data-i="'+i+'"><span class="lt">'+'ABCDE'[i]+'</span>'+x.h+'</button>').join('');
+      f.textContent = '';
+      if(prog) prog.textContent = exam ? 'Soru '+n+' / 10' : '';
+      if(newBtn) newBtn.textContent = exam ? 'Denemeyi Baştan Başlat' : 'Yeni Soru';
+    }
+    o.addEventListener('click', e=>{
+      const b = e.target.closest('.bil-opt');
+      if(!b || lock) return;
+      lock = true;
+      const i = parseInt(b.dataset.i, 10), okIdx = cur.opts.findIndex(x=>x.ok), btns = o.querySelectorAll('.bil-opt');
+      btns[okIdx].classList.add('ok');
+      if(cur.opts[i].ok){
+        score++; sc.textContent = score;
+        f.style.color = 'var(--grass-dark)'; f.textContent = 'Doğru! ✔️';
+        evRecordProgress(key, 'correct');
+      } else {
+        b.classList.add('no');
+        f.style.color = 'var(--coral-dark)'; f.textContent = 'Yanlış! Doğru cevap: '+'ABCDE'[okIdx];
+      }
+      setTimeout(()=>{
+        if(exam && n >= 10){
+          q.innerHTML = '<div style="font-family:\'Baloo 2\'; font-size:28px;">📋 Deneme bitti!</div><div style="font-size:22px; font-weight:800;">'+score+' / 10 doğru &nbsp;•&nbsp; '+(score * 10)+' puan</div>';
+          o.style.display = 'none'; f.textContent = '';
+          if(prog) prog.textContent = '';
+          if(newBtn) newBtn.textContent = 'Yeni Deneme';
+          n = 10; lock = true;
+        } else next();
+      }, 1500);
+    });
+    lvBox.addEventListener('click', e=>{
+      const b = e.target.closest('.count-opt');
+      if(!b) return;
+      lv = b.dataset.lv;
+      lvBox.querySelectorAll('.count-opt').forEach(x=>x.classList.toggle('active', x === b));
+      n = exam ? 0 : n; score = exam ? 0 : score; if(exam) sc.textContent = '0';
+      next();
+    });
+    newBtn.addEventListener('click', ()=>{ if(exam){ n = 10; score = 0; sc.textContent = '0'; } next(); });
+    next();
+  }
+    bilEngine('evBilMatris', 'bilMatris', BIL_GENS.Matris, false);
+  bilEngine('evBilSeri', 'bilSeri', BIL_GENS.Seri, false);
+  bilEngine('evBilAnaloji', 'bilAnaloji', BIL_GENS.Analoji, false);
+  bilEngine('evBilFarkli', 'bilFarkli', BIL_GENS.Farkli, false);
+  bilEngine('evBilAyna', 'bilAyna', BIL_GENS.Ayna, false);
+  bilEngine('evBilKup', 'bilKup', BIL_GENS.Kup, false);
+  bilEngine('evBilBocek', 'bilBocek', BIL_GENS.Bocek, false);
+  bilEngine('evBilGolge', 'bilGolge', BIL_GENS.Golge, false);
+  bilEngine('evBilSayi', 'bilSayi', BIL_GENS.Sayi, false);
+  bilEngine('evBilSembol', 'bilSembol', BIL_GENS.Sembol, false);
+  bilEngine('evBilKelime', 'bilKelime', BIL_GENS.Kelime, false);
+  bilEngine('evBilDeneme', 'bilDeneme', function(lv){ return BIL_GENS[pickOne(Object.keys(BIL_GENS))](lv); }, true);
+
 
   /* ---------------- Initial render ---------------- */
   renderStudentList();
